@@ -43,7 +43,6 @@
     </div>
   </header>
 
-  <noscript><p class="noscript">This portfolio needs JavaScript to load its content.</p></noscript>
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
@@ -78,19 +77,82 @@
         <h2 id="work-title" class="sec-title" data-xr="h2.sec-title">Selected<br>work<span class="dot">.</span></h2>
         <p class="sec-lead">Pretty is half the job. Flip any project to <code>Logic</code> to see how it works, the trade-offs and the numbers behind it.</p>
       </div>
-      <div class="projects" data-list="projects"></div>
+      <div class="projects" data-list="projects"><!--pre--><article class="card reveal" data-xr="article.card" aria-labelledby="p0">
+      <div class="card-top">
+        <div class="seg" role="group" aria-label="UniCommand view">
+          <button type="button" aria-pressed="true" data-view="ui">UI</button>
+          <button type="button" aria-pressed="false" data-view="logic">Logic</button>
+        </div>
+
+      </div>
+      <div class="view ui-view"><div class="shot cover"><img src="img/unicommand.webp" alt="UniCommand: landing page and the product in use" loading="lazy" decoding="async" width="1232" height="600"></div></div>
+      <div class="view logic-view">
+        <div class="flow"><div class="node"><b>Browser</b>Student</div><span class="wire"><span>HTTPS</span></span><div class="node"><b>Django 5.2</b>on Vercel</div><span class="wire"><span>restricted login</span></span><div class="node"><b>PostgreSQL 17</b>on Supabase</div></div>
+        <div class="extra"><span class="stem"></span><div class="node"><b>AI study tools</b>only after the student confirms</div></div>
+        <div class="logic-foot"><p>Trade-off: forced row-level security on every student table, so even a bug in the app can't show one student another's records.</p><div><b>1,000+ tests per release</b>measured</div></div>
+      </div>
+      <div class="card-meta">
+        <p class="kind">Web app · Live · 2026</p>
+        <p class="status" data-status="https://unicommand.com.ng"><i aria-hidden="true"></i><span>Live site</span></p>
+        <h3 id="p0">UniCommand</h3>
+        <p class="desc">A free study website for Nigerian university students: GPA and CGPA in seconds, a target CGPA planner, deadlines, a study planner and AI quizzes and flashcards from their own notes.</p>
+        <div class="meta-row"><div class="chips"><span class="chip">Django</span><span class="chip">PostgreSQL</span><span class="chip">Supabase</span><span class="chip">Vercel</span></div><div class="links"><a class="link primary" href="/work/unicommand">Case study →</a><a class="link" href="https://unicommand.com.ng" target="_blank" rel="noopener">Live ↗</a></div></div>
+      </div>
+    </article><article class="card reveal" data-xr="article.card" aria-labelledby="p1">
+      <div class="card-top">
+        <div class="seg" role="group" aria-label="Vero view">
+          <button type="button" aria-pressed="true" data-view="ui">UI</button>
+          <button type="button" aria-pressed="false" data-view="logic">Logic</button>
+        </div>
+
+      </div>
+      <div class="view ui-view"><div class="shot cover"><img src="img/vero.webp" alt="Vero: landing page and the product in use" loading="lazy" decoding="async" width="1232" height="600"></div></div>
+      <div class="view logic-view">
+        <div class="flow"><div class="node"><b>Web app</b>Next.js · streaming</div><span class="wire"><span>SSE</span></span><div class="node"><b>API</b>FastAPI</div><span class="wire"><span>any model</span></span><div class="node"><b>Models</b>Claude or local models</div></div>
+        <div class="extra"><span class="stem"></span><div class="node"><b>Tool approvals</b>Allow once, Deny or Always allow, all logged</div></div>
+        <div class="logic-foot"><p>Trade-off: any tool that changes data pauses for my approval, and web fetches are SSRF-checked, so the assistant can't act or reach my network on its own.</p><div><b>590+ backend tests · 32 browser suites</b>measured</div></div>
+      </div>
+      <div class="card-meta">
+        <p class="kind">AI assistant · Self-hosted · 2026</p>
+        
+        <h3 id="p1">Vero</h3>
+        <p class="desc">My own personal AI assistant that runs on my server: streaming chat, notes, to-dos and reminders, document search with citations and a memory it only keeps when I approve. It asks before any tool changes my data.</p>
+        <div class="meta-row"><div class="chips"><span class="chip">Next.js</span><span class="chip">FastAPI</span><span class="chip">Claude Agent SDK</span><span class="chip">SQLite</span></div><div class="links"><a class="link primary" href="/work/vero">Case study →</a></div></div>
+      </div>
+    </article><article class="card reveal" data-xr="article.card" aria-labelledby="p2">
+      <div class="card-top">
+        <div class="seg" role="group" aria-label="Hop view">
+          <button type="button" aria-pressed="true" data-view="ui">UI</button>
+          <button type="button" aria-pressed="false" data-view="logic">Logic</button>
+        </div>
+
+      </div>
+      <div class="view ui-view"><div class="shot cover"><img src="img/hop.webp" alt="Hop: landing page and the product in use" loading="lazy" decoding="async" width="1232" height="600"></div></div>
+      <div class="view logic-view">
+        <div class="flow"><div class="node"><b>App</b>React · MapLibre</div><span class="wire"><span>fetch</span></span><div class="node"><b>API</b>Vercel functions</div><span class="wire"><span>2.5s timeout</span></span><div class="node"><b>Traffic</b>Live or own Lagos model</div></div>
+        <div class="extra"><span class="stem"></span><div class="node"><b>Rerouting</b>jam ahead → change at the last stop</div></div>
+        <div class="logic-foot"><p>Trade-off: if live traffic fails or takes over 2.5 seconds, Hop falls back to its own Lagos model, so a plan always comes back.</p><div><b>Traffic cached 5 min per trip</b>measured</div></div>
+      </div>
+      <div class="card-meta">
+        <p class="kind">Web app · Team project (3codedevs) · 2026</p>
+        
+        <h3 id="p2">Hop</h3>
+        <p class="desc">Tells Lagos commuters when to leave and whether to rent a car instead of taking rides, comparing BRT, trains, danfo, keke, ride-hailing and car rental for the hour you travel.</p>
+        <div class="meta-row"><div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">MapLibre</span></div><div class="links"><a class="link primary" href="/work/hop">Case study →</a></div></div>
+      </div>
+    </article><!--/pre--></div>
     </section>
 
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="sec-head">
         <h2 id="about-title" class="sec-title" data-xr="h2.sec-title">How I<br>work<span class="dot">.</span></h2>
-        <div class="about-text" data-list="about"></div>
+        <div class="about-text" data-list="about"><!--pre--><p>I build web products for problems I see around me: a study site that Nigerian university students use for their GPA, deadlines and exam prep, and a trip planner for Lagos commuters.</p><p>I care about how a product feels and how it holds up: fast pages, clear screens, real security and tests on every change.</p><!--/pre--></div>
       </div>
-      <dl class="stats" data-list="stats" data-xr="dl.stats"></dl>
+      <dl class="stats" data-list="stats" data-xr="dl.stats"><!--pre--><div class="reveal"><dt>Automated tests on UniCommand</dt><dd>1,000+</dd></div><div class="reveal"><dt>Featured builds</dt><dd>3</dd></div><div class="reveal"><dt>Target load time</dt><dd>&lt;1s</dd></div><!--/pre--></dl>
       <p class="gh-latest" data-gh><i aria-hidden="true"></i><span>Latest work is on GitHub</span> <a href="https://github.com/jordandavid1812-creator" target="_blank" rel="noopener">See GitHub ↗</a></p>
-      <ol class="process" data-list="process" data-xr="ol.process"></ol>
+      <ol class="process" data-list="process" data-xr="ol.process"><!--pre--><li class="reveal"><b>Understand</b><p>Who uses it, what they need, what success looks like.</p></li><li class="reveal"><b>Design</b><p>Sketch, prototype in the browser, test early.</p></li><li class="reveal"><b>Build</b><p>Clean components, accessible by default, fast on cheap phones.</p></li><li class="reveal"><b>Measure</b><p>Ship, watch the numbers, fix what real people hit.</p></li><!--/pre--></ol>
       <h3 class="sub-title" data-journey>Journey</h3>
-      <ol class="journey" data-list="experience" data-xr="ol.journey"></ol>
+      <ol class="journey" data-list="experience" data-xr="ol.journey"><!--pre--><li class="reveal"><span class="period">2026 — Now</span><b>Founder &amp; developer, UniCommand<small>unicommand.com.ng</small></b><p>Designed and built a study website for Nigerian university students, from database security to the AI study tools.</p></li><li class="reveal"><span class="period">2026 — Now</span><b>Builder, Vero<small>Personal AI assistant</small></b><p>Built a self-hosted AI assistant on Claude and local models, with tool approvals, 2FA and an audit log.</p></li><li class="reveal"><span class="period">2026</span><b>Developer, Hop<small>3codedevs (team)</small></b><p>Part of the team building a when-to-leave and ride-or-rent planner for Lagos commuters.</p></li><!--/pre--></ol>
     </section>
 
     <section class="section" id="stack" aria-labelledby="stack-title">
@@ -98,20 +160,20 @@
         <h2 id="stack-title" class="sec-title" data-xr="h2.sec-title">Stack<span class="dot">.</span></h2>
         <p class="sec-lead">The tools I reach for, grouped by what they're for.</p>
       </div>
-      <div class="stack" data-list="skills"></div>
+      <div class="stack" data-list="skills"><!--pre--><div class="stack-row reveal"><h3>Front end</h3><ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>Vite</li></ul></div><div class="stack-row reveal"><h3>Back end</h3><ul><li>Python</li><li>Django</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLite</li><li>Supabase</li></ul></div><div class="stack-row reveal"><h3>Test &amp; ship</h3><ul><li>Playwright</li><li>Git &amp; GitHub</li><li>Vercel</li><li>Claude Code</li></ul></div><!--/pre--></div>
     </section>
 
     <section class="section words" id="words" aria-labelledby="words-title" hidden>
       <div class="sec-head">
         <h2 id="words-title" class="sec-title">Kind<br>words<span class="dot">.</span></h2>
       </div>
-      <div class="quotes" data-list="testimonials"></div>
+      <div class="quotes" data-list="testimonials"><!--pre--><!--/pre--></div>
     </section>
 
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div>
         <h2 id="contact-title" class="sec-title" data-xr="h2.sec-title">Let's build<br>something<span class="dot">.</span></h2>
-        <p class="sec-lead">Send me a message here, or press <kbd>⌘K</kbd> (<kbd>Ctrl K</kbd>) anywhere to copy my email or jump to my links.</p>
+        <p class="sec-lead">Email me at <a class="mail" href="mailto:jordandavid1812@gmail.com">jordandavid1812@gmail.com</a>, or send a message here. Press <kbd>⌘K</kbd> (<kbd>Ctrl K</kbd>) anywhere to copy my email or jump to my links.</p>
         <form class="cform" data-form novalidate>
           <div class="cf-row">
             <label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>
@@ -124,13 +186,13 @@
       </div>
       <div class="launcher" data-xr="div.launcher">
         <div class="launcher-in"><span aria-hidden="true">⌘</span><span>reach</span><span class="caret" aria-hidden="true"></span></div>
-        <ul class="launcher-list" data-list="launcher"></ul>
+        <ul class="launcher-list" data-list="launcher"><!--pre--><li class="cmd-group" role="presentation">Contact</li><li><button class="cmd" type="button" data-i="3"><span class="lbl"><span class="ic" aria-hidden="true">@</span>Copy email · jordandavid1812@gmail.com</span><span class="k" aria-hidden="true">↵</span></button></li><li><a class="cmd" href="mailto:jordandavid1812@gmail.com" data-i="4"><span class="lbl"><span class="ic" aria-hidden="true">✉</span>Write me an email</span><span class="k" aria-hidden="true">↗</span></a></li><li><a class="cmd" href="David-Emmanuel-Resume.pdf" target="_blank" rel="noopener" data-i="5"><span class="lbl"><span class="ic" aria-hidden="true">⤓</span>Download résumé (PDF)</span><span class="k" aria-hidden="true">↓</span></a></li><li class="cmd-group" role="presentation">Elsewhere</li><li><a class="cmd" href="https://github.com/jordandavid1812-creator" target="_blank" rel="noopener" data-i="6"><span class="lbl"><span class="ic" aria-hidden="true">Gi</span>GitHub</span><span class="k" aria-hidden="true">↗</span></a></li><li><a class="cmd" href="https://www.linkedin.com/in/david-emmanuel-ab6022417" target="_blank" rel="noopener" data-i="7"><span class="lbl"><span class="ic" aria-hidden="true">Li</span>LinkedIn</span><span class="k" aria-hidden="true">↗</span></a></li><li><a class="cmd" href="https://www.instagram.com/sir.jor_dan" target="_blank" rel="noopener" data-i="8"><span class="lbl"><span class="ic" aria-hidden="true">In</span>Instagram</span><span class="k" aria-hidden="true">↗</span></a></li><!--/pre--></ul>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <span>© <span data-bind="year"></span> <span data-bind="name"></span></span>
+    <span>© <span data-bind="year"><!--pre-->2026<!--/pre--></span> <span data-bind="name"><!--pre-->David Emmanuel<!--/pre--></span></span>
     <span>Hand-built. No framework. Press <kbd>X</kbd> for X-ray.</span>
     <a href="#top">Back to top ↑</a>
   </footer>

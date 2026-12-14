@@ -453,3 +453,5 @@ body.bp .ask-fab { background: #fff; color: var(--bp); }
 .note-list a:hover b { color: var(--sig-ink); }
 .nl-sum { color: var(--soft); max-width: 680px; }
 .nl-empty { padding: 26px 0; color: var(--mute); }
+.contact .sec-lead .mail { color: #fff; text-decoration: underline; text-decoration-color: var(--accent, currentColor); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.contact .sec-lead .mail:hover { text-decoration-thickness: 2px; }

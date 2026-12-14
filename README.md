@@ -23,7 +23,7 @@ Hand-built with plain HTML, CSS and JavaScript (no framework), hosted on Vercel.
 | `notes/` | Notes pages (generated) |
 | `api/ask.js` | Serverless function for the chat |
 | `api/_profile.js` | The only facts the chat may use (generated) |
-| `tools/` | Builders: `build_cases.py`, `build_notes.py`, `build_profile.js`, and `posts/*.md` |
+| `tools/` | Builders: `build_cases.py`, `build_notes.py`, `build_profile.js`, `prerender.js`, and `posts/*.md` |
 | `img/`, `og.png`, favicons | Images |
 
 ## Rebuilding generated pages
@@ -32,6 +32,7 @@ Hand-built with plain HTML, CSS and JavaScript (no framework), hosted on Vercel.
 python3 tools/build_cases.py      # work/*.html
 python3 tools/build_notes.py      # notes/*.html (drafts skipped)
 node tools/build_profile.js       # api/_profile.js for the chat
+node tools/prerender.js          # writes content.js into index.html for no-JS readers (run last)
 ```
 
 To write a note, add `tools/posts/<slug>.md` with `title`, `date`, `summary` and `draft` front matter, then run `build_notes.py`.
