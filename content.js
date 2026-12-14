@@ -17,14 +17,14 @@ window.PORTFOLIO = {
   email: "jordandavid1812@gmail.com",
   askEnabled: true,                         // "Ask about me" chat (Gemini free tier via GEMINI_API_KEY in Vercel)
   formKey: "bcece03c-e5ee-4647-a393-9e9a8af17122",                              // Web3Forms access key; empty = the form opens your email app instead
-  github: "jordandavid1812-creator",        // used for "Latest on GitHub"
+  github: "davidemmanuel-dev",        // used for "Latest on GitHub"
   repoNames: { "university-command-center": "UniCommand", "VERO": "Vero", "Hop": "Hop" },
   resumeUrl: "/david-emmanuel-cv.pdf",
   bookingUrl: "#",
   sourceUrl: "#",
 
   socials: [
-    { label: "GitHub",    url: "https://github.com/jordandavid1812-creator" },
+    { label: "GitHub",    url: "https://github.com/davidemmanuel-dev" },
     { label: "LinkedIn",  url: "https://www.linkedin.com/in/david-emmanuel-dev" },
     { label: "Instagram", url: "https://www.instagram.com/sir.jor_dan" }
   ],
