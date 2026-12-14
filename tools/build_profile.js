@@ -5,7 +5,7 @@ global.window = {}; require(path.join(root, "content.js")); const P = window.POR
 const cases = JSON.parse(fs.readFileSync(path.join(__dirname, "cases.json"), "utf8"));
 const L = [];
 L.push(`Name: ${P.name}. Role: ${P.role}. Based in: ${P.location}. Availability: ${P.available}.`);
-L.push(`Email: ${P.email}. Portfolio: https://dev-portfolio-site-jordan-david.vercel.app. Résumé PDF: https://dev-portfolio-site-jordan-david.vercel.app/${P.resumeUrl}.`);
+L.push(`Email: ${P.email}. Portfolio: https://davidemmanuel-dev.vercel.app. Résumé PDF: https://davidemmanuel-dev.vercel.app/${P.resumeUrl}.`);
 L.push(`Links: ${P.socials.map((s) => `${s.label} ${s.url}`).join("; ")}.`);
 L.push(`Education: Miva Open University, B.Sc. Computer Science, 2026 to 2029 (expected).`);
 L.push(`About: ${P.about.join(" ")}`);
@@ -20,13 +20,13 @@ for (const c of cases) {
   L.push(`Features: ${c.built.join("; ")}.`);
   L.push(`Key decisions: ${c.decisions.map(([t, w, tr]) => `${t}. ${w} Trade-off: ${tr}`).join(" ")}`);
   L.push(`Numbers: ${c.numbers.map(([n, l]) => `${n} ${l}`).join("; ")}.`);
-  L.push(`Case study page: https://dev-portfolio-site-jordan-david.vercel.app/work/${c.slug}.`);
+  L.push(`Case study page: https://davidemmanuel-dev.vercel.app/work/${c.slug}.`);
 }
 for (const f of fs.readdirSync(path.join(__dirname, "posts")).filter((x) => x.endsWith(".md"))) {
   const raw = fs.readFileSync(path.join(__dirname, "posts", f), "utf8");
   if (/^draft:\s*true/m.test(raw)) continue;
   const t = raw.match(/^title:\s*(.*)$/m)[1], sm = raw.match(/^summary:\s*(.*)$/m)[1];
-  L.push(`\nNote (blog post) by David: "${t}". ${sm} Read it: https://dev-portfolio-site-jordan-david.vercel.app/notes/${f.replace(/\.md$/, "")}.`);
+  L.push(`\nNote (blog post) by David: "${t}". ${sm} Read it: https://davidemmanuel-dev.vercel.app/notes/${f.replace(/\.md$/, "")}.`);
 }
 fs.writeFileSync(path.join(root, "api", "_profile.js"), `module.exports = ${JSON.stringify(L.join("\n"))};\n`);
 console.log("profile chars", L.join("\n").length);

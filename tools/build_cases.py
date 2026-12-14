@@ -1,7 +1,7 @@
 """Builds work/<slug>.html case study pages. Run: python3 tools/build_cases.py"""
 import html, os
 E = html.escape
-SITE = "https://dev-portfolio-site-jordan-david.vercel.app"
+SITE = "https://davidemmanuel-dev.vercel.app"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 CASES = [

@@ -6,7 +6,7 @@ const PROFILE = require("./_profile.js");
 const GATEWAY_MODEL = "anthropic/claude-haiku-5.5";
 // Free-tier models tried in order: if one is busy (503/429) or missing (404), the next is used.
 const GEMINI_MODELS = (process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : []).concat(["gemini-flash-lite-latest", "gemini-flash-latest", "gemini-2.5-flash-lite", "gemini-2.5-flash"]);
-const ALLOWED_ORIGINS = ["https://dev-portfolio-site-jordan-david.vercel.app"];
+const ALLOWED_ORIGINS = ["https://davidemmanuel-dev.vercel.app", "https://dev-portfolio-site-jordan-david.vercel.app"];
 const MAX_QUESTION = 300;      // characters per question
 const MAX_TURNS = 6;           // earlier messages sent back as context
 const PER_IP_PER_HOUR = 12;    // best effort: counted per running instance

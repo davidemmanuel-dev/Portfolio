@@ -2,7 +2,7 @@
 Posts with `draft: true` are skipped unless you pass --preview (then they're built, marked DRAFT)."""
 import html, os, re, sys, glob
 E = html.escape
-SITE = "https://dev-portfolio-site-jordan-david.vercel.app"
+SITE = "https://davidemmanuel-dev.vercel.app"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PREVIEW = "--preview" in sys.argv
 sys.path.insert(0, os.path.dirname(__file__))

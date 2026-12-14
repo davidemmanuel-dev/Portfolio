@@ -313,7 +313,7 @@
   if (ask) {
     const log = $("[data-ask-log]"), f = $("[data-ask-form]"), q = $("#ask-q"), chips = $("[data-ask-chips]");
     const hist = []; let busy = false;
-    const linkify = (t) => esc(t).replace(/https?:\/\/[^\s)]+[^\s).,]/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\/(www\.)?/, "").replace(/^dev-portfolio-site-jordan-david\.vercel\.app/, "")||"/"}</a>`).replace(/\n/g, "<br>");
+    const linkify = (t) => esc(t).replace(/https?:\/\/[^\s)]+[^\s).,]/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\/(www\.)?/, "").replace(/^(davidemmanuel-dev|dev-portfolio-site-jordan-david)\.vercel\.app/, "")||"/"}</a>`).replace(/\n/g, "<br>");
     const add = (role, html) => { const p = document.createElement("p"); p.className = `ask-msg ${role}`; p.innerHTML = html; log.append(p); log.scrollTop = log.scrollHeight; return p; };
     const sendQ = async (text) => {
       text = text.trim().slice(0, 300); if (!text || busy) return;

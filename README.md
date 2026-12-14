@@ -1,6 +1,6 @@
 # David Emmanuel · Portfolio
 
-My personal portfolio: **https://dev-portfolio-site-jordan-david.vercel.app**
+My personal portfolio: **https://davidemmanuel-dev.vercel.app**
 
 Hand-built with plain HTML, CSS and JavaScript (no framework), hosted on Vercel.
 
