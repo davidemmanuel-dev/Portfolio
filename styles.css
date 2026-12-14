@@ -1,3 +1,4 @@
+/* ignore-value overused-font Geist -- the owner chose Geist for this site */
 /* size-matched fallback: keeps the headline the same size while the web font loads (no layout shift) */
 @font-face { font-family: "Geist Fallback"; src: local("Arial"), local("Helvetica"), local("Liberation Sans"), local("Roboto"); size-adjust: 104%; }
 /* X-Ray portfolio · surface = warm paper + ink + one signal orange; blueprint blue only under the lens */
