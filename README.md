@@ -43,3 +43,12 @@ To write a note, add `tools/posts/<slug>.md` with `title`, `date`, `summary` and
 
 - `GEMINI_API_KEY`: Google AI Studio key for the chat (free tier). Never commit it.
 - Web Analytics is enabled on the project.
+
+## Security headers
+
+`vercel.json` sends a Content-Security-Policy. It only lets the page talk to Web3Forms, the GitHub API and unicommand.com.ng, and it only runs inline `<script>` blocks whose exact hash it lists.
+
+- Changed an inline `<script>`? Print the new hashes and paste them into `script-src`:
+  `python3 -c "import re,glob,hashlib,base64;[print(\"'sha256-\"+base64.b64encode(hashlib.sha256(m.encode()).digest()).decode()+\"'\") for f in ['index.html']+glob.glob('work/*.html')+glob.glob('notes/*.html') for m in re.findall(r'<script(?![^>]*src=)[^>]*>(.*?)</script>',open(f).read(),re.S)]" | sort -u`
+- Added a project with a live link? Add its domain to `connect-src`, or its "Up now" check quietly falls back to "Live site".
+- The chat (`api/ask.js`) only answers requests from the domains in `ALLOWED_ORIGINS`.

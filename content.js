@@ -119,9 +119,9 @@ window.PORTFOLIO = {
 
   // Each item can name an icon file from img/icons/ ("name|icon").
   skills: [
-    { group: "Languages",  items: ["JavaScript|javascript", "TypeScript|typescript", "Python|python", "HTML|html5", "CSS|css"] },
-    { group: "Frameworks", items: ["Node.js|nodedotjs", "Express.js|express", "Next.js|nextdotjs"] },
-    { group: "Tools",      items: ["Git|git"] }
+    { group: "Front end",   items: ["HTML|html5", "CSS|css", "JavaScript|javascript", "TypeScript|typescript", "React|react", "Next.js|nextdotjs", "Tailwind CSS|tailwindcss", "Vite|vite"] },
+    { group: "Back end",    items: ["Python|python", "Node.js|nodedotjs", "Express.js|express", "Django|django", "FastAPI|fastapi", "PostgreSQL|postgresql", "SQLite|sqlite", "Supabase|supabase"] },
+    { group: "Test & ship", items: ["Playwright", "Git & GitHub|git", "Vercel|vercel", "Claude Code|claude"] }
   ],
 
   experience: [

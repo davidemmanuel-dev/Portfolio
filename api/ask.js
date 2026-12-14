@@ -43,9 +43,11 @@ const readBody = (req) => new Promise((resolve) => {
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") return send(res, 405, { error: "Use POST." });
+  if (!String(req.headers["content-type"] || "").includes("application/json")) return send(res, 415, { error: "Send JSON." });
   const origin = req.headers.origin || "";
-  if (!ALLOWED_ORIGINS.includes(origin) && !/^https:\/\/dev-portfolio-site-[a-z0-9-]+\.vercel\.app$/.test(origin)) return send(res, 403, { error: "Not allowed." });
-  const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
+  // Only the site's own domains. (Preview URLs are not allowed: anyone can make a Vercel project with a look-alike name.)
+  if (!ALLOWED_ORIGINS.includes(origin)) return send(res, 403, { error: "Not allowed." });
+  const ip = String(req.headers["x-real-ip"] || req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
   if (limited(ip)) return send(res, 429, { error: "That's a lot of questions! Please try again in an hour, or email David directly." });
 
   const body = await readBody(req);
