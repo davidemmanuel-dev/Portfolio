@@ -48,8 +48,8 @@
       ?`<div class="shot cover"><img src="${esc(p.image)}" alt="${esc(p.title)}: landing page and the product in use" loading="lazy" decoding="async" width="1232" height="600"></div>`
       : `<div class="shot" style="--h:${h}"><div class="shot-bar"><i></i><i></i><i></i></div><div class="shot-title">${esc(p.title)}</div><div class="shot-grid"><i></i><i></i><i></i></div></div>`;
     const links = [real(p.caseUrl) && `<a class="link primary" href="${esc(p.caseUrl)}">Case study →</a>`,
-                   real(p.live) && `<a class="link${real(p.caseUrl) ? "" : " primary"}" href="${esc(p.live)}" target="_blank" rel="noopener">Live ↗</a>`,
-                   real(p.code) && `<a class="link" href="${esc(p.code)}" target="_blank" rel="noopener">Code ↗</a>`].filter(Boolean).join("");
+                   real(p.live) && `<a class="link${real(p.caseUrl) ? "" : " primary"}" href="${esc(p.live)}" target="_blank" rel="noopener">Live Demo ↗</a>`,
+                   real(p.code) && `<a class="link" href="${esc(p.code)}" target="_blank" rel="noopener">GitHub ↗</a>`].filter(Boolean).join("");
     return `<article class="card reveal" data-xr="article.card" aria-labelledby="p${i}">
       <div class="card-top">
         <div class="seg" role="group" aria-label="${esc(p.title)} view">
@@ -68,7 +68,9 @@
         <p class="kind">${esc([p.type, p.year].filter(Boolean).join(" · "))}</p>
         ${p.statusCheck && real(p.live) ? `<p class="status" data-status="${esc(p.live)}"><i aria-hidden="true"></i><span>Live site</span></p>` : ""}
         <h3 id="p${i}">${esc(p.title)}</h3>
-        <p class="desc">${esc(p.description)}</p>
+        ${p.problem || p.built
+          ? `<dl class="desc pb">${p.problem ? `<div><dt>Problem</dt><dd>${esc(p.problem)}</dd></div>` : ""}${p.built ? `<div><dt>What I built</dt><dd>${esc(p.built)}</dd></div>` : ""}</dl>`
+          : `<p class="desc">${esc(p.description)}</p>`}
         <div class="meta-row"><div class="chips">${(p.stack || []).map((s) => `<span class="chip">${esc(s)}</span>`).join("")}</div><div class="links">${links}</div></div>
       </div>
     </article>`;
@@ -99,7 +101,7 @@
 
   const skills = (P.skills || []).map((g) => typeof g === "string" ? { group: "Tools", items: [g] } : g).filter((g) => g.items?.length);
   if (!skills.length) hideSection("stack");
-  fill("skills", skills.map((g) => `<div class="stack-row reveal"><h3>${esc(g.group)}</h3><ul>${g.items.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>`).join(""));
+  fill("skills", skills.map((g) => `<div class="stack-row reveal"><h3>${esc(g.group)}</h3><ul>${g.items.map((s) => { const [name, ic] = String(s).split("|"); return `<li>${ic ? `<span class="sk-ic" style="--i:url('/img/icons/${esc(ic)}.svg')" aria-hidden="true"></span>` : ""}${esc(name)}</li>`; }).join("")}</ul></div>`).join(""));
 
   /* ---------- toast + copy ---------- */
   const toast = $(".toast"); let tt;
@@ -128,7 +130,7 @@
     cmds.push({ g: "Contact", ic: "✉", label: "Write me an email", k: "↗", href: `mailto:${P.email}` });
   }
   if (real(P.bookingUrl)) cmds.push({ g: "Contact", ic: "◷", label: "Book a 15-min call", k: "↗", href: P.bookingUrl, ext: true });
-  if (real(P.resumeUrl)) cmds.push({ g: "Contact", ic: "⤓", label: "Download résumé (PDF)", k: "↓", href: P.resumeUrl, ext: true });
+  if (real(P.resumeUrl)) cmds.push({ g: "Contact", ic: "⤓", label: "Download CV (PDF)", k: "↓", href: P.resumeUrl, ext: true });
   (P.socials || []).filter((s) => real(s.url)).forEach((s) => cmds.push({ g: "Elsewhere", ic: s.label.slice(0, 2), label: s.label, k: "↗", href: s.url, ext: true }));
   $$("main > section[id]").filter((s) => s.id !== "top").forEach((s) =>
     cmds.push({ g: "Go to", ic: "#", label: `Go to ${s.id[0].toUpperCase() + s.id.slice(1)}`, k: "→", nav: true, run: () => s.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }) }));
@@ -333,6 +335,10 @@
     const openAsk = () => { ask.show(); document.body.classList.add("ask-open"); q.focus(); };
     const closeAsk = () => { ask.close(); document.body.classList.remove("ask-open"); $("[data-ask-open]")?.focus(); };
     $("[data-ask-open]")?.addEventListener("click", () => (ask.open ? closeAsk() : openAsk()));
+    // keep the button clear of the hero's buttons until the visitor scrolls past them
+    const fab = $("[data-ask-open]"), heroEl = $(".hero");
+    const placeFab = () => fab?.classList.toggle("away", !!heroEl && scrollY < heroEl.offsetHeight * .6);
+    addEventListener("scroll", placeFab, { passive: true }); placeFab();
     $("[data-ask-close]").addEventListener("click", closeAsk);
     ask.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); closeAsk(); } });
     chips?.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) sendQ(b.textContent); });

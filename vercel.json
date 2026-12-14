@@ -1,4 +1,9 @@
 {
   "cleanUrls": true,
-  "functions": { "api/ask.js": { "maxDuration": 30 } }
+  "functions": { "api/ask.js": { "maxDuration": 30 } },
+  "redirects": [
+    { "source": "/David-Emmanuel-Resume.pdf", "destination": "/david-emmanuel-cv.pdf", "permanent": true },
+    { "source": "/David-Emmanuel-Resume.docx", "destination": "/david-emmanuel-cv.docx", "permanent": true },
+    { "source": "/public/david-emmanuel-cv.pdf", "destination": "/david-emmanuel-cv.pdf", "permanent": true }
+  ]
 }

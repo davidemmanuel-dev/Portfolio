@@ -5,11 +5,11 @@ global.window = {}; require(path.join(root, "content.js")); const P = window.POR
 const cases = JSON.parse(fs.readFileSync(path.join(__dirname, "cases.json"), "utf8"));
 const L = [];
 L.push(`Name: ${P.name}. Role: ${P.role}. Based in: ${P.location}. Availability: ${P.available}.`);
-L.push(`Email: ${P.email}. Portfolio: https://davidemmanuel-dev.vercel.app. Résumé PDF: https://davidemmanuel-dev.vercel.app/${P.resumeUrl}.`);
+L.push(`Email: ${P.email}. Portfolio: https://davidemmanuel-dev.vercel.app. CV (PDF): https://davidemmanuel-dev.vercel.app${P.resumeUrl}.`);
 L.push(`Links: ${P.socials.map((s) => `${s.label} ${s.url}`).join("; ")}.`);
 L.push(`Education: Miva Open University, B.Sc. Computer Science, 2026 to 2029 (expected).`);
 L.push(`About: ${P.about.join(" ")}`);
-L.push(`Skills: ${P.skills.map((s) => `${s.group}: ${s.items.join(", ")}`).join(". ")}.`);
+L.push(`Skills: ${P.skills.map((s) => `${s.group}: ${s.items.map((x) => String(x).split("|")[0]).join(", ")}`).join(". ")}.`);
 L.push(`How he works: ${P.process.map((s) => `${s.step}: ${s.text}`).join(" ")}`);
 L.push(`Experience: ${P.experience.map((e) => `${e.role} (${e.org}, ${e.period}): ${e.text}`).join(" ")}`);
 for (const c of cases) {

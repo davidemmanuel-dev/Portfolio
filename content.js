@@ -9,9 +9,9 @@
 window.PORTFOLIO = {
   name: "David Emmanuel",
   domain: "David Emmanuel",                  // shown as the logo
-  role: "Full-stack Developer",
-  location: "Nigeria",
-  available: "Open to freelance & internships",
+  role: "Full-stack Developer | AI Automation",
+  location: "Ibadan, Nigeria",
+  available: "Open to remote roles, internships & freelance",
   headline: ["I design it.", "Then I", "build it."],
   intro: "Interfaces that look sharp and hold up under the hood. Switch on X-ray to see how this page is built.",
   email: "jordandavid1812@gmail.com",
@@ -19,19 +19,21 @@ window.PORTFOLIO = {
   formKey: "bcece03c-e5ee-4647-a393-9e9a8af17122",                              // Web3Forms access key; empty = the form opens your email app instead
   github: "jordandavid1812-creator",        // used for "Latest on GitHub"
   repoNames: { "university-command-center": "UniCommand", "VERO": "Vero", "Hop": "Hop" },
-  resumeUrl: "David-Emmanuel-Resume.pdf",
+  resumeUrl: "/david-emmanuel-cv.pdf",
   bookingUrl: "#",
   sourceUrl: "#",
 
   socials: [
     { label: "GitHub",    url: "https://github.com/jordandavid1812-creator" },
-    { label: "LinkedIn",  url: "https://www.linkedin.com/in/david-emmanuel-ab6022417" },
+    { label: "LinkedIn",  url: "https://www.linkedin.com/in/david-emmanuel-dev" },
     { label: "Instagram", url: "https://www.instagram.com/sir.jor_dan" }
   ],
 
   about: [
-    "I build web products for problems I see around me: a study site that Nigerian university students use for their GPA, deadlines and exam prep, and a trip planner for Lagos commuters.",
-    "I care about how a product feels and how it holds up: fast pages, clear screens, real security and tests on every change."
+    "I'm David Emmanuel, a full-stack developer in Ibadan, Nigeria, and a Computer Science student at Miva Open University.",
+    "I build web products and AI automations for problems I see around me: a study website that Nigerian university students use for their GPA and exam prep, a private AI assistant that runs on my own server, and a trip planner for Lagos commuters.",
+    "I care about fast pages, real security and tests on every change.",
+    "I'm looking for remote roles, internships and freelance work where I can ship real products with a team."
   ],
 
   stats: [
@@ -53,6 +55,8 @@ window.PORTFOLIO = {
       type: "Web app · Live",
       year: "2026",
       description: "A free study website for Nigerian university students: GPA and CGPA in seconds, a target CGPA planner, deadlines, a study planner and AI quizzes and flashcards from their own notes.",
+      problem: 'Students work out their GPA by hand and track deadlines across WhatsApp groups and paper, which is slow and easy to get wrong.',
+      built: 'A free website with a GPA and CGPA calculator, a target CGPA planner, deadlines, a study planner, and AI quizzes and flashcards from students\' own notes, with every student table locked down by row-level security.',
       stack: ["Django", "PostgreSQL", "Supabase", "Vercel"],
       live: "https://unicommand.com.ng",
       code: "",
@@ -72,8 +76,10 @@ window.PORTFOLIO = {
       type: "AI assistant · Self-hosted",
       year: "2026",
       description: "My own personal AI assistant that runs on my server: streaming chat, notes, to-dos and reminders, document search with citations and a memory it only keeps when I approve. It asks before any tool changes my data.",
+      problem: 'Hosted AI assistants keep your chats and files on someone else\'s servers, and their tools can change things without asking.',
+      built: 'A private assistant on my own server: streaming chat, notes and reminders, document search with citations, and a memory it only keeps when I approve. Any tool that changes data waits for my OK.',
       stack: ["Next.js", "FastAPI", "Claude Agent SDK", "SQLite"],
-      live: "#",
+      live: "",
       code: "",
       image: "img/vero.webp",
       caseUrl: "/work/vero",
@@ -90,9 +96,11 @@ window.PORTFOLIO = {
       type: "Web app · Team project (3codedevs)",
       year: "2026",
       description: "Tells Lagos commuters when to leave and whether to rent a car instead of taking rides, comparing BRT, trains, danfo, keke, ride-hailing and car rental for the hour you travel.",
+      problem: 'Lagos commuters can\'t easily tell when to leave, or whether a ride, the BRT or a rental car is the better choice for the hour they travel.',
+      built: 'With the 3codedevs team, a planner that compares BRT, trains, danfo, keke, ride-hailing and car rental for your trip, and still returns a plan when live traffic data is slow.',
       stack: ["React", "TypeScript", "Vite", "MapLibre"],
-      live: "#",
-      code: "#",
+      live: "",
+      code: "",
       image: "img/hop.webp",
       caseUrl: "/work/hop",
       logic: {
@@ -109,10 +117,11 @@ window.PORTFOLIO = {
   // { quote: "…", name: "Full name", role: "Role, organisation" }
   testimonials: [],
 
+  // Each item can name an icon file from img/icons/ ("name|icon").
   skills: [
-    { group: "Front end",   items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Vite"] },
-    { group: "Back end",    items: ["Python", "Django", "FastAPI", "PostgreSQL", "SQLite", "Supabase"] },
-    { group: "Test & ship", items: ["Playwright", "Git & GitHub", "Vercel", "Claude Code"] }
+    { group: "Languages",  items: ["JavaScript|javascript", "TypeScript|typescript", "Python|python", "HTML|html5", "CSS|css"] },
+    { group: "Frameworks", items: ["Node.js|nodedotjs", "Express.js|express", "Next.js|nextdotjs"] },
+    { group: "Tools",      items: ["Git|git"] }
   ],
 
   experience: [

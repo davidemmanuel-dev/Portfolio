@@ -3,20 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>David Emmanuel · Full-stack Developer</title>
-  <meta name="description" content="David Emmanuel, full-stack developer in Nigeria. Builder of UniCommand, a study website for Nigerian university students. Projects, how they're built, and how to reach me.">
+  <title>David Emmanuel | Full-stack Developer</title>
+  <meta name="description" content="David Emmanuel, full-stack developer and AI automation builder in Ibadan, Nigeria. Open to remote roles, internships and freelance work. Projects: UniCommand, Vero and Hop.">
   <meta name="theme-color" content="#f3f0e8">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
   <link rel="canonical" href="https://davidemmanuel-dev.vercel.app/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="David Emmanuel · Full-stack Developer">
-  <meta property="og:description" content="I design it. Then I build it. Move the X-ray lens to see how this site is built.">
+  <meta property="og:site_name" content="David Emmanuel">
+  <meta property="og:title" content="David Emmanuel | Full-stack Developer">
+  <meta property="og:description" content="Interfaces that look sharp and hold up under the hood. Full-stack developer and AI automation builder in Ibadan, Nigeria.">
   <meta property="og:url" content="https://davidemmanuel-dev.vercel.app/">
   <meta property="og:image" content="https://davidemmanuel-dev.vercel.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="David Emmanuel, Full-stack Developer">
+  <meta property="og:image:alt" content="David Emmanuel, Full-stack Developer | AI Automation">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="David Emmanuel | Full-stack Developer">
+  <meta name="twitter:description" content="Interfaces that look sharp and hold up under the hood. Full-stack developer and AI automation builder in Ibadan, Nigeria.">
+  <meta name="twitter:image" content="https://davidemmanuel-dev.vercel.app/og.png">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -32,9 +36,10 @@
   <header class="nav" data-xr="header.nav">
     <a class="logo" href="#top" aria-label="Back to top"><span data-bind="domain">David Emmanuel</span><span class="dot">.</span></a>
     <nav aria-label="Sections">
-      <a href="#work">Work</a><a href="#about">About</a><a href="#stack">Stack</a><a href="#contact">Contact</a><a href="/notes">Notes</a>
+      <a href="#about">About</a><a href="#work">Projects</a><a href="#stack">Stack</a><a href="#contact">Contact</a><a href="/notes">Notes</a>
     </nav>
     <div class="nav-tools">
+      <a class="pill cv-pill" href="/david-emmanuel-cv.pdf" download>Download CV</a>
       <button class="pill theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode"><span class="moon" aria-hidden="true"></span></button>
       <button class="pill" type="button" data-open-palette aria-label="Open command menu"><kbd>⌘K</kbd></button>
       <button class="pill xr-toggle" type="button" aria-pressed="false" data-xray-toggle>
@@ -52,8 +57,9 @@
         <div class="hero-foot">
           <p class="intro" data-xr="p.intro" data-bind="intro">Interfaces that look sharp and hold up under the hood. Switch on X-ray to see how this page is built.</p>
           <div class="cta" data-xr="div.cta">
-            <a class="btn primary" href="#work">See the work <span aria-hidden="true">↓</span></a>
-            <button class="btn ghost" type="button" data-open-palette><kbd>⌘K</kbd> Contact</button>
+            <a class="btn primary" href="#work">View Projects <span aria-hidden="true">↓</span></a>
+            <a class="btn ghost" href="/david-emmanuel-cv.pdf" download>Download CV</a>
+            <a class="btn ghost" href="#contact">Contact Me</a>
           </div>
         </div>
         <aside class="hud" aria-label="This page, measured live" data-xr="aside.hud">
@@ -64,7 +70,7 @@
             <div><dt>FPS</dt><dd data-hud="fps">—</dd></div>
             <div><dt>Shift</dt><dd data-hud="cls">—</dd></div>
           </dl>
-          <div class="hud-foot"><span>No framework · 0 trackers</span><a data-bind-href="sourceUrl" href="#">View source ↗</a></div>
+          <div class="hud-foot"><span>No framework · 0 trackers</span></div>
         </aside>
       </div>
       <!-- the X-ray lens: a live copy of the hero in blueprint style, clipped to a circle -->
@@ -95,8 +101,8 @@
         <p class="kind">Web app · Live · 2026</p>
         <p class="status" data-status="https://unicommand.com.ng"><i aria-hidden="true"></i><span>Live site</span></p>
         <h3 id="p0">UniCommand</h3>
-        <p class="desc">A free study website for Nigerian university students: GPA and CGPA in seconds, a target CGPA planner, deadlines, a study planner and AI quizzes and flashcards from their own notes.</p>
-        <div class="meta-row"><div class="chips"><span class="chip">Django</span><span class="chip">PostgreSQL</span><span class="chip">Supabase</span><span class="chip">Vercel</span></div><div class="links"><a class="link primary" href="/work/unicommand">Case study →</a><a class="link" href="https://unicommand.com.ng" target="_blank" rel="noopener">Live ↗</a></div></div>
+        <dl class="desc pb"><div><dt>Problem</dt><dd>Students work out their GPA by hand and track deadlines across WhatsApp groups and paper, which is slow and easy to get wrong.</dd></div><div><dt>What I built</dt><dd>A free website with a GPA and CGPA calculator, a target CGPA planner, deadlines, a study planner, and AI quizzes and flashcards from students' own notes, with every student table locked down by row-level security.</dd></div></dl>
+        <div class="meta-row"><div class="chips"><span class="chip">Django</span><span class="chip">PostgreSQL</span><span class="chip">Supabase</span><span class="chip">Vercel</span></div><div class="links"><a class="link primary" href="/work/unicommand">Case study →</a><a class="link" href="https://unicommand.com.ng" target="_blank" rel="noopener">Live Demo ↗</a></div></div>
       </div>
     </article><article class="card reveal" data-xr="article.card" aria-labelledby="p1">
       <div class="card-top">
@@ -116,7 +122,7 @@
         <p class="kind">AI assistant · Self-hosted · 2026</p>
         
         <h3 id="p1">Vero</h3>
-        <p class="desc">My own personal AI assistant that runs on my server: streaming chat, notes, to-dos and reminders, document search with citations and a memory it only keeps when I approve. It asks before any tool changes my data.</p>
+        <dl class="desc pb"><div><dt>Problem</dt><dd>Hosted AI assistants keep your chats and files on someone else's servers, and their tools can change things without asking.</dd></div><div><dt>What I built</dt><dd>A private assistant on my own server: streaming chat, notes and reminders, document search with citations, and a memory it only keeps when I approve. Any tool that changes data waits for my OK.</dd></div></dl>
         <div class="meta-row"><div class="chips"><span class="chip">Next.js</span><span class="chip">FastAPI</span><span class="chip">Claude Agent SDK</span><span class="chip">SQLite</span></div><div class="links"><a class="link primary" href="/work/vero">Case study →</a></div></div>
       </div>
     </article><article class="card reveal" data-xr="article.card" aria-labelledby="p2">
@@ -137,7 +143,7 @@
         <p class="kind">Web app · Team project (3codedevs) · 2026</p>
         
         <h3 id="p2">Hop</h3>
-        <p class="desc">Tells Lagos commuters when to leave and whether to rent a car instead of taking rides, comparing BRT, trains, danfo, keke, ride-hailing and car rental for the hour you travel.</p>
+        <dl class="desc pb"><div><dt>Problem</dt><dd>Lagos commuters can't easily tell when to leave, or whether a ride, the BRT or a rental car is the better choice for the hour they travel.</dd></div><div><dt>What I built</dt><dd>With the 3codedevs team, a planner that compares BRT, trains, danfo, keke, ride-hailing and car rental for your trip, and still returns a plan when live traffic data is slow.</dd></div></dl>
         <div class="meta-row"><div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">MapLibre</span></div><div class="links"><a class="link primary" href="/work/hop">Case study →</a></div></div>
       </div>
     </article><!--/pre--></div>
@@ -146,7 +152,7 @@
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="sec-head">
         <h2 id="about-title" class="sec-title" data-xr="h2.sec-title">How I<br>work<span class="dot">.</span></h2>
-        <div class="about-text" data-list="about"><!--pre--><p>I build web products for problems I see around me: a study site that Nigerian university students use for their GPA, deadlines and exam prep, and a trip planner for Lagos commuters.</p><p>I care about how a product feels and how it holds up: fast pages, clear screens, real security and tests on every change.</p><!--/pre--></div>
+        <div class="about-text" data-list="about"><!--pre--><p>I'm David Emmanuel, a full-stack developer in Ibadan, Nigeria, and a Computer Science student at Miva Open University.</p><p>I build web products and AI automations for problems I see around me: a study website that Nigerian university students use for their GPA and exam prep, a private AI assistant that runs on my own server, and a trip planner for Lagos commuters.</p><p>I care about fast pages, real security and tests on every change.</p><p>I'm looking for remote roles, internships and freelance work where I can ship real products with a team.</p><!--/pre--></div>
       </div>
       <dl class="stats" data-list="stats" data-xr="dl.stats"><!--pre--><div class="reveal"><dt>Automated tests on UniCommand</dt><dd>1,000+</dd></div><div class="reveal"><dt>Featured builds</dt><dd>3</dd></div><div class="reveal"><dt>Target load time</dt><dd>&lt;1s</dd></div><!--/pre--></dl>
       <p class="gh-latest" data-gh><i aria-hidden="true"></i><span>Latest work is on GitHub</span> <a href="https://github.com/jordandavid1812-creator" target="_blank" rel="noopener">See GitHub ↗</a></p>
@@ -160,14 +166,14 @@
         <h2 id="stack-title" class="sec-title" data-xr="h2.sec-title">Stack<span class="dot">.</span></h2>
         <p class="sec-lead">The tools I reach for, grouped by what they're for.</p>
       </div>
-      <div class="stack" data-list="skills"><!--pre--><div class="stack-row reveal"><h3>Front end</h3><ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>Vite</li></ul></div><div class="stack-row reveal"><h3>Back end</h3><ul><li>Python</li><li>Django</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLite</li><li>Supabase</li></ul></div><div class="stack-row reveal"><h3>Test &amp; ship</h3><ul><li>Playwright</li><li>Git &amp; GitHub</li><li>Vercel</li><li>Claude Code</li></ul></div><!--/pre--></div>
+      <div class="stack" data-list="skills"><!--pre--><div class="stack-row reveal"><h3>Languages</h3><ul><li><span class="sk-ic" style="--i:url('/img/icons/javascript.svg')" aria-hidden="true"></span>JavaScript</li><li><span class="sk-ic" style="--i:url('/img/icons/typescript.svg')" aria-hidden="true"></span>TypeScript</li><li><span class="sk-ic" style="--i:url('/img/icons/python.svg')" aria-hidden="true"></span>Python</li><li><span class="sk-ic" style="--i:url('/img/icons/html5.svg')" aria-hidden="true"></span>HTML</li><li><span class="sk-ic" style="--i:url('/img/icons/css.svg')" aria-hidden="true"></span>CSS</li></ul></div><div class="stack-row reveal"><h3>Frameworks</h3><ul><li><span class="sk-ic" style="--i:url('/img/icons/nodedotjs.svg')" aria-hidden="true"></span>Node.js</li><li><span class="sk-ic" style="--i:url('/img/icons/express.svg')" aria-hidden="true"></span>Express.js</li><li><span class="sk-ic" style="--i:url('/img/icons/nextdotjs.svg')" aria-hidden="true"></span>Next.js</li></ul></div><div class="stack-row reveal"><h3>Tools</h3><ul><li><span class="sk-ic" style="--i:url('/img/icons/git.svg')" aria-hidden="true"></span>Git</li></ul></div><!--/pre--></div>
     </section>
 
     <section class="section words" id="words" aria-labelledby="words-title" hidden>
       <div class="sec-head">
         <h2 id="words-title" class="sec-title">Kind<br>words<span class="dot">.</span></h2>
       </div>
-      <div class="quotes" data-list="testimonials"><!--pre--><!--/pre--></div>
+      <div class="quotes" data-list="testimonials"><!--pre--><!--pre--><!--pre--><!--/pre--><!--/pre--><!--/pre--></div>
     </section>
 
     <section class="section contact" id="contact" aria-labelledby="contact-title">
@@ -186,13 +192,14 @@
       </div>
       <div class="launcher" data-xr="div.launcher">
         <div class="launcher-in"><span aria-hidden="true">⌘</span><span>reach</span><span class="caret" aria-hidden="true"></span></div>
-        <ul class="launcher-list" data-list="launcher"><!--pre--><li class="cmd-group" role="presentation">Contact</li><li><button class="cmd" type="button" data-i="3"><span class="lbl"><span class="ic" aria-hidden="true">@</span>Copy email · jordandavid1812@gmail.com</span><span class="k" aria-hidden="true">↵</span></button></li><li><a class="cmd" href="mailto:jordandavid1812@gmail.com" data-i="4"><span class="lbl"><span class="ic" aria-hidden="true">✉</span>Write me an email</span><span class="k" aria-hidden="true">↗</span></a></li><li><a class="cmd" href="David-Emmanuel-Resume.pdf" target="_blank" rel="noopener" data-i="5"><span class="lbl"><span class="ic" aria-hidden="true">⤓</span>Download résumé (PDF)</span><span class="k" aria-hidden="true">↓</span></a></li><li class="cmd-group" role="presentation">Elsewhere</li><li><a class="cmd" href="https://github.com/jordandavid1812-creator" target="_blank" rel="noopener" data-i="6"><span class="lbl"><span class="ic" aria-hidden="true">Gi</span>GitHub</span><span class="k" aria-hidden="true">↗</span></a></li><li><a class="cmd" href="https://www.linkedin.com/in/david-emmanuel-ab6022417" target="_blank" rel="noopener" data-i="7"><span class="lbl"><span class="ic" aria-hidden="true">Li</span>LinkedIn</span><span class="k" aria-hidden="true">↗</span></a></li><li><a class="cmd" href="https://www.instagram.com/sir.jor_dan" target="_blank" rel="noopener" data-i="8"><span class="lbl"><span class="ic" aria-hidden="true">In</span>Instagram</span><span class="k" aria-hidden="true">↗</span></a></li><!--/pre--></ul>
+        <ul class="launcher-list" data-list="launcher"><!--pre--><li class="cmd-group" role="presentation">Contact</li><li><button class="cmd" type="button" data-i="3"><span class="lbl"><span class="ic" aria-hidden="true">@</span>Copy email · jordandavid1812@gmail.com</span><span class="k" aria-hidden="true">↵</span></button></li><li><a class="cmd" href="mailto:jordandavid1812@gmail.com" data-i="4"><span class="lbl"><span class="ic" aria-hidden="true">✉</span>Write me an email</span><span class="k" aria-hidden="true">↗</span></a></li><li><a class="cmd" href="/david-emmanuel-cv.pdf" target="_blank" rel="noopener" data-i="5"><span class="lbl"><span class="ic" aria-hidden="true">⤓</span>Download CV (PDF)</span><span class="k" aria-hidden="true">↓</span></a></li><li class="cmd-group" role="presentation">Elsewhere</li><li><a class="cmd" href="https://github.com/jordandavid1812-creator" target="_blank" rel="noopener" data-i="6"><span class="lbl"><span class="ic" aria-hidden="true">Gi</span>GitHub</span><span class="k" aria-hidden="true">↗</span></a></li><li><a class="cmd" href="https://www.linkedin.com/in/david-emmanuel-dev" target="_blank" rel="noopener" data-i="7"><span class="lbl"><span class="ic" aria-hidden="true">Li</span>LinkedIn</span><span class="k" aria-hidden="true">↗</span></a></li><li><a class="cmd" href="https://www.instagram.com/sir.jor_dan" target="_blank" rel="noopener" data-i="8"><span class="lbl"><span class="ic" aria-hidden="true">In</span>Instagram</span><span class="k" aria-hidden="true">↗</span></a></li><!--/pre--></ul>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <span>© <span data-bind="year"><!--pre-->2026<!--/pre--></span> <span data-bind="name"><!--pre-->David Emmanuel<!--/pre--></span></span>
+    <span class="foot-links"><a href="mailto:jordandavid1812@gmail.com">Email</a><a href="https://github.com/jordandavid1812-creator" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/david-emmanuel-dev" target="_blank" rel="noopener">LinkedIn</a></span>
     <span>Hand-built. No framework. Press <kbd>X</kbd> for X-ray.</span>
     <a href="#top">Back to top ↑</a>
   </footer>

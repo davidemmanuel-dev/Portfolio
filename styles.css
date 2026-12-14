@@ -189,6 +189,10 @@ body.bp .contact { background: transparent; }
 .kind { font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
 .card h3 { font: 800 clamp(30px, 3.4vw, 46px)/1 var(--sans); letter-spacing: -.04em; }
 .desc { color: var(--soft); max-width: 560px; }
+.desc.pb { display: grid; gap: 12px; margin: 0; }
+.desc.pb dt { font: 600 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); margin-bottom: 3px; }
+.desc.pb dd { margin: 0; }
+.card.is-logic .desc.pb dt, .bp .desc.pb dt { color: var(--bp-text); }
 .meta-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 4px; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .chip { border: 1px solid rgba(18, 18, 18, .25); border-radius: 999px; padding: 5px 11px; font: 500 12px var(--mono); }
@@ -221,7 +225,8 @@ body.bp .contact { background: transparent; }
 .stack-row:last-child { border-bottom: 1px solid rgba(18, 18, 18, .15); }
 .stack-row h3 { font: 600 13px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
 .stack-row ul { display: flex; flex-wrap: wrap; gap: 8px; }
-.stack-row li { font: 600 clamp(18px, 2vw, 24px) var(--sans); letter-spacing: -.02em; padding: 8px 16px; border-radius: 999px; background: var(--paper-2); }
+.stack-row li { display: inline-flex; align-items: center; gap: 10px; font: 600 clamp(18px, 2vw, 24px) var(--sans); letter-spacing: -.02em; padding: 8px 16px; border-radius: 999px; background: var(--paper-2); }
+.sk-ic { width: .85em; height: .85em; flex: none; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
 
 /* contact */
 .contact { margin-top: clamp(80px, 10vw, 140px); background: var(--night); color: var(--day); border-top: 1px solid var(--hair); padding-bottom: clamp(80px, 9vw, 120px);
@@ -244,6 +249,7 @@ body.bp .contact { background: transparent; }
 .cmd-group { font: 500 11px var(--mono); letter-spacing: .14em; color: #8a867e; padding: 12px 14px 6px; text-transform: uppercase; }
 
 .footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 26px var(--pad); background: var(--night); color: #a8a49c; font: 500 13px var(--mono); border-top: 1px solid #262626; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 0 18px; }
 .footer a { text-decoration: none; color: var(--day); min-height: 44px; display: inline-flex; align-items: center; margin: -12px 0; }
 
 /* command palette */
@@ -400,10 +406,10 @@ body.bp .contact { background: transparent; }
 /* ---------- "Ask about me" chat ---------- */
 .ask-fab { position: fixed; left: 20px; bottom: 20px; z-index: 60; min-height: 48px; display: inline-flex; align-items: center; gap: 10px; padding: 0 18px 0 14px;
   border: 0; border-radius: 999px; background: var(--night); color: var(--day); font: 600 14px var(--mono); cursor: pointer;
-  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .08); transition: transform .2s var(--ease); }
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .08); transition: transform .2s var(--ease), opacity .25s; }
 .ask-fab:hover { transform: translateY(-2px); }
 .ask-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sig); box-shadow: 0 0 0 4px rgba(245, 70, 26, .25); }
-body.ask-open .ask-fab { opacity: 0; pointer-events: none; }
+body.ask-open .ask-fab, .ask-fab.away { opacity: 0; pointer-events: none; }
 .ask { position: fixed; left: 20px; bottom: 20px; top: auto; right: auto; margin: 0; z-index: 70; width: min(400px, calc(100vw - 24px)); max-height: min(600px, calc(100dvh - 100px));
   padding: 0; border: 1px solid #333; border-radius: 20px; background: #1c1c1c; color: #e8e4dc; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .6); flex-direction: column; overflow: hidden; }
 .ask[open] { display: flex; }
@@ -455,3 +461,10 @@ body.bp .ask-fab { background: #fff; color: var(--bp); }
 .nl-empty { padding: 26px 0; color: var(--mute); }
 .contact .sec-lead .mail { color: #fff; text-decoration: underline; text-decoration-color: var(--accent, currentColor); text-underline-offset: 3px; overflow-wrap: anywhere; }
 .contact .sec-lead .mail:hover { text-decoration-thickness: 2px; }
+
+/* additions: CV button, wrapping on phones */
+.cv-pill { text-decoration: none; }
+@media (max-width: 560px) {
+  .cv-pill { display: none; }
+  .eyebrow .nw { white-space: normal; }
+}

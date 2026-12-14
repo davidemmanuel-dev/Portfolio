@@ -33,6 +33,8 @@ python3 tools/build_cases.py      # work/*.html
 python3 tools/build_notes.py      # notes/*.html (drafts skipped)
 node tools/build_profile.js       # api/_profile.js for the chat
 node tools/prerender.js          # writes content.js into index.html for no-JS readers (run last)
+
+Stack icons live in `img/icons/` (from Simple Icons, CC0). In `content.js`, write a skill as `"Name|icon-file"` to show one.
 ```
 
 To write a note, add `tools/posts/<slug>.md` with `title`, `date`, `summary` and `draft` front matter, then run `build_notes.py`.
