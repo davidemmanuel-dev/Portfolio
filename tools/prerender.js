@@ -48,9 +48,9 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   let html = fs.readFileSync(FILE, "utf8");
   const put = (attr, key, inner) => {
     // <tag ... attr="key" ...>OLD</tag>   OLD is either empty or a previous <!--pre-->…<!--/pre--> block
-    const re = new RegExp(`(<([a-z0-9]+)\\b[^>]*\\b${attr}="${esc(key)}"[^>]*>)(?:<!--pre-->[\\s\\S]*?<!--/pre-->)?(</\\2>)`);
+    const re = new RegExp(`(<([a-z0-9]+)\\b[^>]*\\b${attr}="${esc(key)}"[^>]*>)(?:<!--pre-->[\\s\\S]*?<!--/pre-->)*(</\\2>)`);
     if (!re.test(html)) return false;
-    html = html.replace(re, (_, open, _t, close) => `${open}<!--pre-->${inner}<!--/pre-->${close}`);
+    html = html.replace(re, (_, open, _t, close) => inner ? `${open}<!--pre-->${inner}<!--/pre-->${close}` : `${open}${close}`);
     return true;
   };
   const done = [];
