@@ -20,7 +20,7 @@
    ]
   ],
   "live": "https://unicommand.com.ng",
-  "code": "https://github.com/jordandavid1812-creator/university-command-center",
+  "code": "",
   "hero": "/img/unicommand.webp",
   "problem": [
    "Nigerian university students track grades, deadlines and revision across spreadsheets, WhatsApp groups and paper. Working out a CGPA by hand is slow and easy to get wrong, and most study apps aren't built around the Nigerian grading system.",
@@ -91,7 +91,7 @@
    ]
   ],
   "live": "",
-  "code": "https://github.com/jordandavid1812-creator/VERO",
+  "code": "",
   "hero": "/img/vero.webp",
   "problem": [
    "Hosted AI assistants keep your conversations, files and memory on someone else's servers, and tools that act for you can change things without asking.",

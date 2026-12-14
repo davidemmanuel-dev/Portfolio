@@ -55,7 +55,7 @@ window.PORTFOLIO = {
       description: "A free study website for Nigerian university students: GPA and CGPA in seconds, a target CGPA planner, deadlines, a study planner and AI quizzes and flashcards from their own notes.",
       stack: ["Django", "PostgreSQL", "Supabase", "Vercel"],
       live: "https://unicommand.com.ng",
-      code: "https://github.com/jordandavid1812-creator/university-command-center",
+      code: "",
       image: "img/unicommand.webp",
       caseUrl: "/work/unicommand",
       statusCheck: true,
@@ -74,7 +74,7 @@ window.PORTFOLIO = {
       description: "My own personal AI assistant that runs on my server: streaming chat, notes, to-dos and reminders, document search with citations and a memory it only keeps when I approve. It asks before any tool changes my data.",
       stack: ["Next.js", "FastAPI", "Claude Agent SDK", "SQLite"],
       live: "#",
-      code: "https://github.com/jordandavid1812-creator/VERO",
+      code: "",
       image: "img/vero.webp",
       caseUrl: "/work/vero",
       logic: {
