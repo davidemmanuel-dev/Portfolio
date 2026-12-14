@@ -1,0 +1,5 @@
+# old design concepts, not used by the site
+drawings/
+node_modules/
+.vercel/
+.DS_Store

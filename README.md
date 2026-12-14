@@ -1,0 +1,42 @@
+# David Emmanuel · Portfolio
+
+My personal portfolio: **https://dev-portfolio-site-jordan-david.vercel.app**
+
+Hand-built with plain HTML, CSS and JavaScript (no framework), hosted on Vercel.
+
+## What's in it
+
+- **X-ray mode**: move the lens (or press `X`) to see how the page is built.
+- **Live page stats**: load time, page weight, FPS and layout shift, measured in your browser.
+- **Projects** with a UI / Logic toggle, plus full case studies in `/work`.
+- **Notes**: short write-ups in `/notes`.
+- **Ask about me**: a small AI chat that only answers from this portfolio (`api/ask.js`, Gemini free tier).
+- Contact form (Web3Forms), dark mode (`D`), command menu (`⌘K` / `Ctrl K`), live UniCommand status and latest GitHub push.
+
+## Layout
+
+| Path | What it is |
+| --- | --- |
+| `index.html`, `styles.css`, `main.js` | The home page |
+| `content.js` | All the text and project data. Edit this to change the site |
+| `work/` | Case study pages (generated) |
+| `notes/` | Notes pages (generated) |
+| `api/ask.js` | Serverless function for the chat |
+| `api/_profile.js` | The only facts the chat may use (generated) |
+| `tools/` | Builders: `build_cases.py`, `build_notes.py`, `build_profile.js`, and `posts/*.md` |
+| `img/`, `og.png`, favicons | Images |
+
+## Rebuilding generated pages
+
+```bash
+python3 tools/build_cases.py      # work/*.html
+python3 tools/build_notes.py      # notes/*.html (drafts skipped)
+node tools/build_profile.js       # api/_profile.js for the chat
+```
+
+To write a note, add `tools/posts/<slug>.md` with `title`, `date`, `summary` and `draft` front matter, then run `build_notes.py`.
+
+## Settings on Vercel
+
+- `GEMINI_API_KEY`: Google AI Studio key for the chat (free tier). Never commit it.
+- Web Analytics is enabled on the project.

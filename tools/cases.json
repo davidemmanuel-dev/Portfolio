@@ -1,0 +1,227 @@
+[
+ {
+  "slug": "unicommand",
+  "title": "UniCommand",
+  "kind": "Web app \u00b7 Live",
+  "year": "2026",
+  "lead": "A free study website for Nigerian university students. It works out GPA and CGPA in seconds, plans the CGPA a student is aiming for, and turns their own notes into quizzes and flashcards.",
+  "facts": [
+   [
+    "Role",
+    "Founder & developer, solo"
+   ],
+   [
+    "Stack",
+    "Django 5.2 \u00b7 PostgreSQL 17 \u00b7 Supabase \u00b7 Vercel"
+   ],
+   [
+    "Status",
+    "Live at unicommand.com.ng"
+   ]
+  ],
+  "live": "https://unicommand.com.ng",
+  "code": "https://github.com/jordandavid1812-creator/university-command-center",
+  "hero": "/img/unicommand.webp",
+  "problem": [
+   "Nigerian university students track grades, deadlines and revision across spreadsheets, WhatsApp groups and paper. Working out a CGPA by hand is slow and easy to get wrong, and most study apps aren't built around the Nigerian grading system.",
+   "I wanted one free place that does the maths correctly, shows what grades a student needs next, and helps them revise from their own material."
+  ],
+  "built": [
+   "GPA and CGPA calculator built for Nigerian grading",
+   "Target CGPA planner: what you need next semester to reach your goal",
+   "Deadlines and a study planner",
+   "AI quizzes and flashcards made from the student's own notes"
+  ],
+  "figure": [
+   "/img/case/unicommand-features.webp",
+   1200,
+   777,
+   "UniCommand's main tools as students see them on the landing page"
+  ],
+  "decisions": [
+   [
+    "Forced row-level security on every student table",
+    "Each student's grades and notes are personal. The database itself only returns a student's own rows, so even a bug in the app can't show one student another student's records.",
+    "More setup per table, and every query has to run as the signed-in student."
+   ],
+   [
+    "A restricted database login for the app",
+    "The website connects to PostgreSQL with a login that can only do what the app needs, not an admin account.",
+    "Every permission the app needs has to be granted on purpose."
+   ],
+   [
+    "AI only after the student confirms",
+    "Quizzes and flashcards are generated only when the student asks and confirms, from notes they chose.",
+    "One extra click, in exchange for no surprise AI use and predictable costs."
+   ]
+  ],
+  "numbers": [
+   [
+    "1,000+",
+    "automated tests run before each release"
+   ],
+   [
+    "4",
+    "core tools for students"
+   ],
+   [
+    "<1s",
+    "target page load"
+   ]
+  ]
+ },
+ {
+  "slug": "vero",
+  "title": "Vero",
+  "kind": "AI assistant \u00b7 Self-hosted",
+  "year": "2026",
+  "lead": "My own personal AI assistant that runs on my server. It chats, keeps notes, to-dos and reminders, searches my documents with citations, and remembers only what I approve. It asks before any tool changes my data.",
+  "facts": [
+   [
+    "Role",
+    "Designer & developer, solo"
+   ],
+   [
+    "Stack",
+    "Next.js \u00b7 FastAPI \u00b7 Claude Agent SDK \u00b7 SQLite"
+   ],
+   [
+    "Models",
+    "Claude, or local models via any OpenAI-compatible server"
+   ]
+  ],
+  "live": "",
+  "code": "https://github.com/jordandavid1812-creator/VERO",
+  "hero": "/img/vero.webp",
+  "problem": [
+   "Hosted AI assistants keep your conversations, files and memory on someone else's servers, and tools that act for you can change things without asking.",
+   "I wanted an assistant I own end to end: my data in one file on my machine, any model I choose, and nothing that changes my data without my say-so."
+  ],
+  "built": [
+   "Streaming chat with stop and resume, branches and versions",
+   "Notes, to-dos with reminders, web fetch and search as tools",
+   "Document search with citations, and memory saved only with approval",
+   "Accounts with invites, 2FA, data export and delete",
+   "MCP connections, skills, presets and remappable shortcuts"
+  ],
+  "figure": [
+   "/img/case/vero-app.webp",
+   1200,
+   750,
+   "Vero's home screen: chats, knowledge, memory, tasks and usage in one place"
+  ],
+  "figure2": [
+   "/img/case/vero-approval.webp",
+   880,
+   300,
+   "A tool that changes data pauses for Allow once, Deny or Always allow"
+  ],
+  "decisions": [
+   [
+    "Every tool that changes data asks first",
+    "Reading is automatic; writing pauses for Allow once, Deny or Always allow. Every call, allowed or not, goes into an audit log.",
+    "A little friction on writes, in exchange for an assistant that can't act behind my back."
+   ],
+   [
+    "One provider registry for every model",
+    "Claude runs through the Claude Agent SDK, and any OpenAI-compatible server (Ollama, OpenRouter) plugs into the same interface.",
+    "Features have to work across models, so model-specific tricks stay optional."
+   ],
+   [
+    "SQLite with full-text search",
+    "Chats, notes and documents live in one SQLite file with FTS5 search: simple to back up and fast for one person.",
+    "Built for personal use, not thousands of users, and that's the point."
+   ],
+   [
+    "Security as a default, not a setting",
+    "argon2id passwords, TOTP 2FA, CSRF protection, a strict Content-Security-Policy, SSRF-safe web fetching, and a sandboxed shell that's off unless I turn it on.",
+    "More code to maintain, covered by a large test suite."
+   ]
+  ],
+  "numbers": [
+   [
+    "590+",
+    "backend tests"
+   ],
+   [
+    "32",
+    "Playwright browser test suites"
+   ],
+   [
+    "1",
+    "SQLite file holds everything"
+   ]
+  ]
+ },
+ {
+  "slug": "hop",
+  "title": "Hop",
+  "kind": "Web app \u00b7 Team project (3codedevs)",
+  "year": "2026",
+  "lead": "Tells Lagos commuters when to leave and whether to rent a car instead of taking rides, comparing BRT, trains, danfo, keke, ride-hailing and car rental for the hour they travel.",
+  "facts": [
+   [
+    "Role",
+    "Developer on the 3codedevs team"
+   ],
+   [
+    "Stack",
+    "React \u00b7 TypeScript \u00b7 Vite \u00b7 MapLibre \u00b7 Vercel functions"
+   ],
+   [
+    "City",
+    "Lagos, Nigeria"
+   ]
+  ],
+  "live": "",
+  "code": "",
+  "hero": "/img/hop.webp",
+  "problem": [
+   "In Lagos the same trip can take wildly different times depending on when you leave, and the cheapest way to travel changes through the day.",
+   "Map apps show one route. Commuters need to know when to leave and which mix of BRT, train, danfo, keke, ride-hailing or a rented car makes sense for that hour."
+  ],
+  "built": [
+   "Trip planner comparing six ways to travel, priced for the hour",
+   "When-to-leave advice based on traffic",
+   "Ride-or-rent comparison",
+   "Rerouting: if there's a jam ahead, change at the last stop"
+  ],
+  "figure": [
+   "/img/case/hop-landing.webp",
+   1200,
+   750,
+   "Hop's landing page"
+  ],
+  "decisions": [
+   [
+    "Always return a plan, even when live traffic fails",
+    "If live traffic data fails or takes over 2.5 seconds, Hop falls back to its own Lagos traffic model instead of showing an error.",
+    "The fallback is an estimate, not live data."
+   ],
+   [
+    "Cache traffic per trip for 5 minutes",
+    "Traffic for a trip is cached for five minutes, which keeps the app fast and the traffic API bill small.",
+    "Conditions can change inside those five minutes."
+   ],
+   [
+    "Maps with MapLibre",
+    "MapLibre is open source, so there are no per-map-load fees.",
+    "More setup than a hosted map widget."
+   ]
+  ],
+  "numbers": [
+   [
+    "6",
+    "ways to travel compared"
+   ],
+   [
+    "2.5s",
+    "before falling back to the Lagos model"
+   ],
+   [
+    "5 min",
+    "traffic cache per trip"
+   ]
+  ]
+ }
+]

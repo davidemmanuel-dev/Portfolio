@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vero case study · David Emmanuel</title>
+  <meta name="description" content="My own personal AI assistant that runs on my server. It chats, keeps notes, to-dos and reminders, searches my documents with citations, and remembers only what I approve. It asks before any tool changes my data.">
+  <meta name="theme-color" content="#f3f0e8">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+  <link rel="canonical" href="https://dev-portfolio-site-jordan-david.vercel.app/work/vero">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Vero · case study by David Emmanuel">
+  <meta property="og:description" content="My own personal AI assistant that runs on my server. It chats, keeps notes, to-dos and reminders, searches my documents with citations, and remembers only what I approve. It asks before any tool changes my data.">
+  <meta property="og:url" content="https://dev-portfolio-site-jordan-david.vercel.app/work/vero">
+  <meta property="og:image" content="https://dev-portfolio-site-jordan-david.vercel.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Geist+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav scrolled">
+    <a class="logo" href="/" aria-label="David Emmanuel, home"><span>David Emmanuel</span><span class="dot">.</span></a>
+    <div class="nav-tools">
+      <button class="pill theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode"><span class="moon" aria-hidden="true"></span></button>
+      <a class="pill" href="/#work">← All work</a>
+    </div>
+  </header>
+  <main id="main" class="case">
+    <section class="cs-hero">
+      <p class="kind">AI assistant · Self-hosted · 2026</p>
+      <h1>Vero<span class="dot">.</span></h1>
+      <p class="cs-lead">My own personal AI assistant that runs on my server. It chats, keeps notes, to-dos and reminders, searches my documents with citations, and remembers only what I approve. It asks before any tool changes my data.</p>
+      <div class="links"><a class="link" href="https://github.com/jordandavid1812-creator/VERO" target="_blank" rel="noopener">View code ↗</a></div>
+      <dl class="cs-facts"><div><dt>Role</dt><dd>Designer &amp; developer, solo</dd></div><div><dt>Stack</dt><dd>Next.js · FastAPI · Claude Agent SDK · SQLite</dd></div><div><dt>Models</dt><dd>Claude, or local models via any OpenAI-compatible server</dd></div></dl>
+      <div class="shot cover cs-cover"><img src="/img/vero.webp" width="1232" height="600" alt="Vero: landing page and the product in use" fetchpriority="high"></div>
+    </section>
+    <section class="cs-sec"><h2>The problem</h2><div class="cs-body"><p>Hosted AI assistants keep your conversations, files and memory on someone else&#x27;s servers, and tools that act for you can change things without asking.</p><p>I wanted an assistant I own end to end: my data in one file on my machine, any model I choose, and nothing that changes my data without my say-so.</p></div></section>
+    <section class="cs-sec"><h2>What it does</h2><div class="cs-body"><ul class="cs-list"><li>Streaming chat with stop and resume, branches and versions</li><li>Notes, to-dos with reminders, web fetch and search as tools</li><li>Document search with citations, and memory saved only with approval</li><li>Accounts with invites, 2FA, data export and delete</li><li>MCP connections, skills, presets and remappable shortcuts</li></ul></div></section>
+    <figure class="cs-fig "><img src="/img/case/vero-app.webp" width="1200" height="750" alt="Vero&#x27;s home screen: chats, knowledge, memory, tasks and usage in one place" loading="lazy" decoding="async"><figcaption>Vero&#x27;s home screen: chats, knowledge, memory, tasks and usage in one place</figcaption></figure>
+    <section class="cs-sec"><h2>Key decisions</h2><div class="cs-body cs-decisions"><article><h3>Every tool that changes data asks first</h3><p>Reading is automatic; writing pauses for Allow once, Deny or Always allow. Every call, allowed or not, goes into an audit log.</p><p class="cs-trade"><b>Trade-off</b> A little friction on writes, in exchange for an assistant that can&#x27;t act behind my back.</p></article><article><h3>One provider registry for every model</h3><p>Claude runs through the Claude Agent SDK, and any OpenAI-compatible server (Ollama, OpenRouter) plugs into the same interface.</p><p class="cs-trade"><b>Trade-off</b> Features have to work across models, so model-specific tricks stay optional.</p></article><article><h3>SQLite with full-text search</h3><p>Chats, notes and documents live in one SQLite file with FTS5 search: simple to back up and fast for one person.</p><p class="cs-trade"><b>Trade-off</b> Built for personal use, not thousands of users, and that&#x27;s the point.</p></article><article><h3>Security as a default, not a setting</h3><p>argon2id passwords, TOTP 2FA, CSRF protection, a strict Content-Security-Policy, SSRF-safe web fetching, and a sandboxed shell that&#x27;s off unless I turn it on.</p><p class="cs-trade"><b>Trade-off</b> More code to maintain, covered by a large test suite.</p></article></div></section>
+    <figure class="cs-fig narrow"><img src="/img/case/vero-approval.webp" width="880" height="300" alt="A tool that changes data pauses for Allow once, Deny or Always allow" loading="lazy" decoding="async"><figcaption>A tool that changes data pauses for Allow once, Deny or Always allow</figcaption></figure>
+    <section class="cs-sec"><h2>By the numbers</h2><dl class="cs-numbers"><div><dt>590+</dt><dd>backend tests</dd></div><div><dt>32</dt><dd>Playwright browser test suites</dd></div><div><dt>1</dt><dd>SQLite file holds everything</dd></div></dl></section>
+    <nav class="cs-next" aria-label="Next case study"><span>Next case study</span><a href="/work/hop">Hop →</a></nav>
+  </main>
+  <footer class="footer"><span>© 2026 David Emmanuel</span><a href="/#contact">Get in touch →</a></footer>
+  <script>
+    (function(){var r=document.documentElement,b=document.querySelectorAll("[data-theme-toggle]");function s(t){r.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}b.forEach(function(x){x.setAttribute("aria-pressed",String(t==="dark"))})}s(r.dataset.theme||"light");b.forEach(function(x){x.addEventListener("click",function(){s(r.dataset.theme==="dark"?"light":"dark")})})})();
+  </script>
+</body>
+</html>

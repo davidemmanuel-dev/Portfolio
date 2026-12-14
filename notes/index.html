@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes · David Emmanuel</title>
+  <meta name="description" content="Short write-ups on how I build things: security, testing and the decisions behind my projects.">
+  <meta name="theme-color" content="#f3f0e8">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+  <link rel="canonical" href="https://dev-portfolio-site-jordan-david.vercel.app/notes">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Notes">
+  <meta property="og:description" content="Short write-ups on how I build things: security, testing and the decisions behind my projects.">
+  <meta property="og:url" content="https://dev-portfolio-site-jordan-david.vercel.app/notes">
+  <meta property="og:image" content="https://dev-portfolio-site-jordan-david.vercel.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Geist+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="case-page notes-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav scrolled">
+    <a class="logo" href="/" aria-label="David Emmanuel, home"><span>David Emmanuel</span><span class="dot">.</span></a>
+    <div class="nav-tools">
+      <button class="pill theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode"><span class="moon" aria-hidden="true"></span></button>
+      <a class="pill" href="/#work">← All work</a>
+    </div>
+  </header>
+  <main id="main" class="case">
+    <section class="cs-hero"><p class="kind">Writing</p><h1>Notes<span class="dot">.</span></h1>
+    <p class="cs-lead">Short write-ups on how I build things: security, testing and the decisions behind my projects.</p></section>
+    <ul class="note-list"><li><a href="/notes/rls-unicommand"><span class="kind">14 December 2026</span><b>Making it impossible for one student to see another&#x27;s grades</b><span class="nl-sum">How UniCommand uses PostgreSQL row-level security and a signed, per-transaction student ID so even a bug in my code can&#x27;t leak someone else&#x27;s records.</span></a></li><li><a href="/notes/vero-approvals"><span class="kind">14 December 2026</span><b>Why my AI assistant has to ask before it touches my data</b><span class="nl-sum">In Vero, my self-hosted assistant, reading is automatic but anything that changes data pauses for my approval. Here&#x27;s how that works and why.</span></a></li></ul>
+  </main>
+  <footer class="footer"><span>© 2026 David Emmanuel</span><a href="/#contact">Get in touch →</a></footer>
+  <script>
+    (function(){var r=document.documentElement,b=document.querySelectorAll("[data-theme-toggle]");function s(t){r.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}b.forEach(function(x){x.setAttribute("aria-pressed",String(t==="dark"))})}s(r.dataset.theme||"light");b.forEach(function(x){x.addEventListener("click",function(){s(r.dataset.theme==="dark"?"light":"dark")})})})();
+  </script>
+</body>
+</html>

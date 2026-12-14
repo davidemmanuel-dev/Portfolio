@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>David Emmanuel · Full-stack Developer</title>
+  <meta name="description" content="David Emmanuel, full-stack developer in Nigeria. Builder of UniCommand, a study website for Nigerian university students. Projects, how they're built, and how to reach me.">
+  <meta name="theme-color" content="#f3f0e8">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+  <link rel="canonical" href="https://dev-portfolio-site-jordan-david.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="David Emmanuel · Full-stack Developer">
+  <meta property="og:description" content="I design it. Then I build it. Move the X-ray lens to see how this site is built.">
+  <meta property="og:url" content="https://dev-portfolio-site-jordan-david.vercel.app/">
+  <meta property="og:image" content="https://dev-portfolio-site-jordan-david.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="David Emmanuel, Full-stack Developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Geist+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" data-xr="header.nav">
+    <a class="logo" href="#top" aria-label="Back to top"><span data-bind="domain">David Emmanuel</span><span class="dot">.</span></a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a><a href="#about">About</a><a href="#stack">Stack</a><a href="#contact">Contact</a><a href="/notes">Notes</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="pill theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode"><span class="moon" aria-hidden="true"></span></button>
+      <button class="pill" type="button" data-open-palette aria-label="Open command menu"><kbd>⌘K</kbd></button>
+      <button class="pill xr-toggle" type="button" aria-pressed="false" data-xray-toggle>
+        X-ray <span class="switch" aria-hidden="true"></span><kbd aria-hidden="true">X</kbd>
+      </button>
+    </div>
+  </header>
+
+  <noscript><p class="noscript">This portfolio needs JavaScript to load its content.</p></noscript>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-in" data-hero>
+        <p class="eyebrow" data-xr="p.eyebrow"><span class="live" aria-hidden="true"></span><span data-bind="eyebrow"><span class="nw">Full-stack Developer</span> · <span class="nw">Nigeria</span> · <span class="nw">Open to freelance &amp; internships</span></span></p>
+        <h1 class="display" id="hero-title" data-xr="h1.display"><span class="line">I design it.</span><span class="line">Then I</span><span class="line">build <span class="accent">it.</span></span></h1>
+        <div class="hero-foot">
+          <p class="intro" data-xr="p.intro" data-bind="intro">Interfaces that look sharp and hold up under the hood. Switch on X-ray to see how this page is built.</p>
+          <div class="cta" data-xr="div.cta">
+            <a class="btn primary" href="#work">See the work <span aria-hidden="true">↓</span></a>
+            <button class="btn ghost" type="button" data-open-palette><kbd>⌘K</kbd> Contact</button>
+          </div>
+        </div>
+        <aside class="hud" aria-label="This page, measured live" data-xr="aside.hud">
+          <div class="hud-head"><span>This page · measured live</span><span class="hud-status" data-hud="status">● Measuring</span></div>
+          <dl class="hud-grid">
+            <div><dt>Load</dt><dd data-hud="load">—</dd></div>
+            <div><dt>Weight</dt><dd data-hud="weight">—</dd></div>
+            <div><dt>FPS</dt><dd data-hud="fps">—</dd></div>
+            <div><dt>Shift</dt><dd data-hud="cls">—</dd></div>
+          </dl>
+          <div class="hud-foot"><span>No framework · 0 trackers</span><a data-bind-href="sourceUrl" href="#">View source ↗</a></div>
+        </aside>
+      </div>
+      <!-- the X-ray lens: a live copy of the hero in blueprint style, clipped to a circle -->
+      <div class="xr-layer" aria-hidden="true" inert></div>
+      <div class="xr-ring" aria-hidden="true"><span>⌖ X-ray · move me</span></div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="sec-head">
+        <h2 id="work-title" class="sec-title" data-xr="h2.sec-title">Selected<br>work<span class="dot">.</span></h2>
+        <p class="sec-lead">Pretty is half the job. Flip any project to <code>Logic</code> to see how it works, the trade-offs and the numbers behind it.</p>
+      </div>
+      <div class="projects" data-list="projects"></div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="sec-head">
+        <h2 id="about-title" class="sec-title" data-xr="h2.sec-title">How I<br>work<span class="dot">.</span></h2>
+        <div class="about-text" data-list="about"></div>
+      </div>
+      <dl class="stats" data-list="stats" data-xr="dl.stats"></dl>
+      <p class="gh-latest" data-gh><i aria-hidden="true"></i><span>Latest work is on GitHub</span> <a href="https://github.com/jordandavid1812-creator" target="_blank" rel="noopener">See GitHub ↗</a></p>
+      <ol class="process" data-list="process" data-xr="ol.process"></ol>
+      <h3 class="sub-title" data-journey>Journey</h3>
+      <ol class="journey" data-list="experience" data-xr="ol.journey"></ol>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="sec-head">
+        <h2 id="stack-title" class="sec-title" data-xr="h2.sec-title">Stack<span class="dot">.</span></h2>
+        <p class="sec-lead">The tools I reach for, grouped by what they're for.</p>
+      </div>
+      <div class="stack" data-list="skills"></div>
+    </section>
+
+    <section class="section words" id="words" aria-labelledby="words-title" hidden>
+      <div class="sec-head">
+        <h2 id="words-title" class="sec-title">Kind<br>words<span class="dot">.</span></h2>
+      </div>
+      <div class="quotes" data-list="testimonials"></div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title" class="sec-title" data-xr="h2.sec-title">Let's build<br>something<span class="dot">.</span></h2>
+        <p class="sec-lead">Send me a message here, or press <kbd>⌘K</kbd> (<kbd>Ctrl K</kbd>) anywhere to copy my email or jump to my links.</p>
+        <form class="cform" data-form novalidate>
+          <div class="cf-row">
+            <label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>
+            <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+          </div>
+          <label>Message<textarea name="message" rows="4" required maxlength="3000" placeholder="What are you building?"></textarea></label>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="cf-foot"><button class="btn primary cf-send" type="submit">Send message</button><p class="cform-status" role="status" aria-live="polite"></p></div>
+        </form>
+      </div>
+      <div class="launcher" data-xr="div.launcher">
+        <div class="launcher-in"><span aria-hidden="true">⌘</span><span>reach</span><span class="caret" aria-hidden="true"></span></div>
+        <ul class="launcher-list" data-list="launcher"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span data-bind="year"></span> <span data-bind="name"></span></span>
+    <span>Hand-built. No framework. Press <kbd>X</kbd> for X-ray.</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <dialog class="palette" aria-label="Command menu">
+    <div class="pal-in">
+      <span aria-hidden="true">⌘</span>
+      <input type="text" placeholder="Type a command…" aria-label="Search commands" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" autocomplete="off">
+      <button class="esc" type="button" data-close-palette>Esc</button>
+    </div>
+    <ul id="pal-list" class="pal-list" role="listbox" aria-label="Commands"></ul>
+    <p class="pal-empty" hidden>No command matches. Try “email”.</p>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <button class="ask-fab" type="button" data-ask-open aria-haspopup="dialog" aria-controls="ask"><span class="ask-dot" aria-hidden="true"></span>Ask about me</button>
+  <dialog class="ask" id="ask" aria-labelledby="ask-title">
+    <div class="ask-head">
+      <div><p id="ask-title" class="ask-title">Ask about David</p><p class="ask-sub">AI answers from this portfolio only · questions are processed by Google Gemini</p></div>
+      <button class="esc" type="button" data-ask-close aria-label="Close">Esc</button>
+    </div>
+    <div class="ask-log" data-ask-log aria-live="polite">
+      <p class="ask-msg bot">Hi! Ask me anything about David's projects, skills or availability.</p>
+      <div class="ask-chips" data-ask-chips>
+        <button type="button">What has he built?</button>
+        <button type="button">Is he open to internships?</button>
+        <button type="button">What's his strongest skill?</button>
+        <button type="button">How does UniCommand keep data private?</button>
+      </div>
+    </div>
+    <form class="ask-form" data-ask-form>
+      <label class="sr" for="ask-q">Your question</label>
+      <input id="ask-q" name="q" maxlength="300" autocomplete="off" placeholder="Type a question…" required>
+      <button class="ask-send" type="submit" aria-label="Send">→</button>
+    </form>
+  </dialog>
+
+  <script src="content.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

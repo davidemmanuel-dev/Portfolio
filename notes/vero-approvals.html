@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why my AI assistant has to ask before it touches my data · David Emmanuel</title>
+  <meta name="description" content="In Vero, my self-hosted assistant, reading is automatic but anything that changes data pauses for my approval. Here&#x27;s how that works and why.">
+  <meta name="theme-color" content="#f3f0e8">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+  <link rel="canonical" href="https://dev-portfolio-site-jordan-david.vercel.app/notes/vero-approvals">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why my AI assistant has to ask before it touches my data">
+  <meta property="og:description" content="In Vero, my self-hosted assistant, reading is automatic but anything that changes data pauses for my approval. Here&#x27;s how that works and why.">
+  <meta property="og:url" content="https://dev-portfolio-site-jordan-david.vercel.app/notes/vero-approvals">
+  <meta property="og:image" content="https://dev-portfolio-site-jordan-david.vercel.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Geist+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="case-page notes-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav scrolled">
+    <a class="logo" href="/" aria-label="David Emmanuel, home"><span>David Emmanuel</span><span class="dot">.</span></a>
+    <div class="nav-tools">
+      <button class="pill theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode"><span class="moon" aria-hidden="true"></span></button>
+      <a class="pill" href="/#work">← All work</a>
+    </div>
+  </header>
+  <main id="main" class="case note">
+    <p class="kind"><a href="/notes">Notes</a> · 14 December 2026 · 2 min read · <a href="/work/vero">Case study →</a></p>
+    <h1 class="note-title">Why my AI assistant has to ask before it touches my data</h1>
+    <p class="cs-lead">In Vero, my self-hosted assistant, reading is automatic but anything that changes data pauses for my approval. Here&#x27;s how that works and why.</p>
+    <article class="prose"><p>Vero is my personal AI assistant. It runs on my own server, keeps my notes and to-dos, searches my documents and can use the web. Giving an AI tools is what makes it useful. It's also what makes it risky: a model that misunderstands you, or reads a web page with hidden instructions in it, can do real damage.</p>
+<p>So Vero follows one simple rule: <strong>it can look, but it has to ask before it changes anything.</strong></p>
+<h2>Reads run, writes wait</h2>
+<p>Every tool in Vero is labelled by what it can do. Safe tools, like the calculator, run straight away. Tools that change my saved data, like creating a note, pause the reply and show an approval card:</p>
+<ul><li>what Vero wants to do, in plain words ("Create a note: Budget for December")</li><li>why it's risky ("Changes your saved data")</li><li>the exact input, if I want to see the details</li></ul>
+<p>Then I choose <strong>Allow once</strong>, <strong>Deny</strong> or <strong>Always allow</strong>. If I deny it, the model is told "The user denied this tool call." and has to carry on without it.</p>
+<h2>"Always allow" is a rule I can see and remove</h2>
+<p>Clicking Always allow saves a rule, so I'm not asked about that tool again. Rules are listed in settings and I can delete them at any time. That keeps the convenience without making the decision invisible.</p>
+<h2>Everything goes in the log</h2>
+<p>Every tool call is written to an audit log, whether it was allowed, denied or failed. If Vero ever does something odd, I can see exactly what it tried and when.</p>
+<h2>The same idea everywhere</h2>
+<p>The approval step is one layer. The rest of Vero follows the same "don't trust, check" thinking:</p>
+<ul><li>Web fetching is checked so the assistant can't be tricked into reaching private addresses on my own network.</li><li>The shell tool runs in a sandbox and is off unless I switch it on.</li><li>Accounts use argon2id password hashing, two-factor codes and CSRF protection.</li><li>Long-term memory is only saved when I approve it.</li></ul>
+<h2>Does it get annoying?</h2>
+<p>A little, at first. Then the Always allow rules settle in for the tools I trust, and the cards only show up for things I actually want to think about.</p>
+<p>It also works with any model. Vero runs Claude or local models through the same tool system, so the safety rules don't depend on which model is answering. And it's all covered by tests: more than 590 on the backend and 32 browser test suites that click through flows like approve, deny and remove a rule.</p></article>
+    <nav class="cs-next" aria-label="More"><span>Thanks for reading</span><a href="/notes">All notes →</a></nav>
+  </main>
+  <footer class="footer"><span>© 2026 David Emmanuel</span><a href="/#contact">Get in touch →</a></footer>
+  <script>
+    (function(){var r=document.documentElement,b=document.querySelectorAll("[data-theme-toggle]");function s(t){r.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}b.forEach(function(x){x.setAttribute("aria-pressed",String(t==="dark"))})}s(r.dataset.theme||"light");b.forEach(function(x){x.addEventListener("click",function(){s(r.dataset.theme==="dark"?"light":"dark")})})})();
+  </script>
+</body>
+</html>
