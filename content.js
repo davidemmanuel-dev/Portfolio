@@ -120,7 +120,7 @@ window.PORTFOLIO = {
       built: 'A WebGL Earth with custom shaders for atmosphere, city lights and clouds, the sun placed by real UTC time, a live ISS tracker, NASA EONET events, an orbiting Moon, landmarks, and Zen and Capture modes.',
       stack: ["React", "TypeScript", "Three.js", "React Three Fiber"],
       live: "https://orbit-orcin-mu-79.vercel.app",
-      code: "https://github.com/davidemmanuel-dev/orbit",
+      code: "",
       image: "img/orbit.webp",
       caseUrl: "/work/orbit",
       statusCheck: true,

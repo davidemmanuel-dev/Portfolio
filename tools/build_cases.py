@@ -58,7 +58,7 @@ CASES = [
  dict(slug="orbit", title="Orbit", kind="3D web experience · Live", year="2026",
   lead="An interactive 3D Earth in the browser. Real NASA day, night and cloud maps, sunlight placed by the current UTC time, a live ISS tracker and open NASA Earth events pinned to the globe.",
   facts=[("Role", "Designer & developer, solo"), ("Stack", "React · TypeScript · Three.js · React Three Fiber · Vite"), ("Status", "Live on Vercel")],
-  live="https://orbit-orcin-mu-79.vercel.app", code="https://github.com/davidemmanuel-dev/orbit",
+  live="https://orbit-orcin-mu-79.vercel.app", code="",
   hero="/img/orbit.webp",
   problem=["Most Earth and space visuals on the web are static pictures, or heavy apps you have to install.",
            "I wanted a live Earth you can spin in a browser tab on an ordinary laptop: lit by the real sun, showing where the ISS is right now and what's happening on the planet."],
