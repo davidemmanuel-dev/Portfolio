@@ -125,8 +125,8 @@ window.PORTFOLIO = {
       caseUrl: "/work/orbit",
       statusCheck: true,
       logic: {
-        flow: [["Browser", "React · WebGL"], ["Scene", "Three.js · custom shaders"], ["Live data", "ISS position · NASA EONET"]],
-        links: ["React Three Fiber", "fetch every 15s"],
+        flow: [["Browser", "React · WebGL"], ["Scene", "Three.js · shaders"], ["Live data", "ISS · NASA EONET"]],
+        links: ["R3F", "every 15s"],
         extra: ["Sun position", "worked out from the current UTC time"],
         note: "Trade-off: if the ISS or NASA feeds fail, Orbit switches to a simulated orbit and saved events, so the globe never goes empty.",
         metric: "8K NASA Earth textures"

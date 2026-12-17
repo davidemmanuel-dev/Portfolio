@@ -178,7 +178,7 @@ body.bp .contact { background: transparent; }
 .flow { display: flex; align-items: center; padding-top: 30px; }
 .node { flex: 0 1 auto; min-width: 0; border: 1.5px solid #fff; border-radius: 10px; padding: 10px 12px; background: rgba(11, 35, 143, .7); font: 500 12px/1.4 var(--mono); color: var(--bp-text); }
 .node b { display: block; color: #fff; font-weight: 600; font-size: 13px; }
-.wire { flex: 1; min-width: 40px; border-top: 1.5px dashed #fff; position: relative; }
+.wire { flex: 1 0 auto; min-width: 40px; border-top: 1.5px dashed #fff; position: relative; }
 .wire span { display: block; position: relative; top: -22px; padding: 0 10px; text-align: center; font: 500 11px var(--mono); color: var(--bp-text); white-space: nowrap; }
 .wire::after { content: ""; position: absolute; right: -1px; top: -5px; border: 4.5px solid transparent; border-left: 7px solid #fff; border-right: 0; }
 .extra { display: flex; flex-direction: column; align-items: center; margin-top: 0; }
