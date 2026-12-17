@@ -47,7 +47,7 @@
     <section class="cs-sec"><h2>Key decisions</h2><div class="cs-body cs-decisions"><article><h3>Always return a plan, even when live traffic fails</h3><p>If live traffic data fails or takes over 2.5 seconds, Hop falls back to its own Lagos traffic model instead of showing an error.</p><p class="cs-trade"><b>Trade-off</b> The fallback is an estimate, not live data.</p></article><article><h3>Cache traffic per trip for 5 minutes</h3><p>Traffic for a trip is cached for five minutes, which keeps the app fast and the traffic API bill small.</p><p class="cs-trade"><b>Trade-off</b> Conditions can change inside those five minutes.</p></article><article><h3>Maps with MapLibre</h3><p>MapLibre is open source, so there are no per-map-load fees.</p><p class="cs-trade"><b>Trade-off</b> More setup than a hosted map widget.</p></article></div></section>
     
     <section class="cs-sec"><h2>By the numbers</h2><dl class="cs-numbers"><div><dt>6</dt><dd>ways to travel compared</dd></div><div><dt>2.5s</dt><dd>before falling back to the Lagos model</dd></div><div><dt>5 min</dt><dd>traffic cache per trip</dd></div></dl></section>
-    <nav class="cs-next" aria-label="Next case study"><span>Next case study</span><a href="/work/unicommand">UniCommand →</a></nav>
+    <nav class="cs-next" aria-label="Next case study"><span>Next case study</span><a href="/work/orbit">Orbit →</a></nav>
   </main>
   <footer class="footer"><span>© 2026 David Emmanuel</span><a href="/#contact">Get in touch →</a></footer>
   <script>

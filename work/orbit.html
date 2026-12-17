@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit case study · David Emmanuel</title>
+  <meta name="description" content="An interactive 3D Earth in the browser. Real NASA day, night and cloud maps, sunlight placed by the current UTC time, a live ISS tracker and open NASA Earth events pinned to the globe.">
+  <meta name="theme-color" content="#f3f0e8">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+  <link rel="canonical" href="https://davidemmanuel-dev.vercel.app/work/orbit">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Orbit · case study by David Emmanuel">
+  <meta property="og:description" content="An interactive 3D Earth in the browser. Real NASA day, night and cloud maps, sunlight placed by the current UTC time, a live ISS tracker and open NASA Earth events pinned to the globe.">
+  <meta property="og:url" content="https://davidemmanuel-dev.vercel.app/work/orbit">
+  <meta property="og:image" content="https://davidemmanuel-dev.vercel.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Geist+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav scrolled">
+    <a class="logo" href="/" aria-label="David Emmanuel, home"><span>David Emmanuel</span><span class="dot">.</span></a>
+    <div class="nav-tools">
+      <button class="pill theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode"><span class="moon" aria-hidden="true"></span></button>
+      <a class="pill" href="/#work">← All work</a>
+    </div>
+  </header>
+  <main id="main" class="case">
+    <section class="cs-hero">
+      <p class="kind">3D web experience · Live · 2026</p>
+      <h1>Orbit<span class="dot">.</span></h1>
+      <p class="cs-lead">An interactive 3D Earth in the browser. Real NASA day, night and cloud maps, sunlight placed by the current UTC time, a live ISS tracker and open NASA Earth events pinned to the globe.</p>
+      <div class="links"><a class="link primary" href="https://orbit-orcin-mu-79.vercel.app" target="_blank" rel="noopener">Visit live site ↗</a><a class="link" href="https://github.com/davidemmanuel-dev/orbit" target="_blank" rel="noopener">View code ↗</a></div>
+      <dl class="cs-facts"><div><dt>Role</dt><dd>Designer &amp; developer, solo</dd></div><div><dt>Stack</dt><dd>React · TypeScript · Three.js · React Three Fiber · Vite</dd></div><div><dt>Status</dt><dd>Live on Vercel</dd></div></dl>
+      <div class="shot cover cs-cover"><img src="/img/orbit.webp" width="1232" height="600" alt="Orbit: landing page and the product in use" fetchpriority="high"></div>
+    </section>
+    <section class="cs-sec"><h2>The problem</h2><div class="cs-body"><p>Most Earth and space visuals on the web are static pictures, or heavy apps you have to install.</p><p>I wanted a live Earth you can spin in a browser tab on an ordinary laptop: lit by the real sun, showing where the ISS is right now and what&#x27;s happening on the planet.</p></div></section>
+    <section class="cs-sec"><h2>What it does</h2><div class="cs-body"><ul class="cs-list"><li>Photoreal Earth with custom shaders: atmosphere glow, night-side city lights and moving clouds</li><li>Sunlight placed by the current UTC time, with controls to scrub the hour</li><li>Live ISS tracker and open NASA EONET events (wildfires, storms, volcanoes) on the globe</li><li>Orbiting Moon, clickable landmarks and camera focus</li><li>Zen mode, Capture mode, ambient audio and a WebGL fallback</li></ul></div></section>
+    <figure class="cs-fig "><img src="/img/case/orbit-hero.webp" width="1200" height="750" alt="Orbit&#x27;s opening view: the Earth lit by the real sun, with the Moon and live event markers" loading="lazy" decoding="async"><figcaption>Orbit&#x27;s opening view: the Earth lit by the real sun, with the Moon and live event markers</figcaption></figure>
+    <section class="cs-sec"><h2>Key decisions</h2><div class="cs-body cs-decisions"><article><h3>Never show an empty globe</h3><p>If the ISS or NASA EONET feeds fail, Orbit switches to a simulated ISS orbit and a saved set of events instead of showing an error.</p><p class="cs-trade"><b>Trade-off</b> The fallback isn&#x27;t live, so it&#x27;s labelled as such.</p></article><article><h3>Real sun, worked out in the browser</h3><p>Solar declination and the point under the sun are calculated from the current UTC time, so day and night on the globe match the real world.</p><p class="cs-trade"><b>Trade-off</b> An approximation, accurate enough to see but not for navigation.</p></article><article><h3>Shaders instead of stock materials</h3><p>Atmosphere, city lights and clouds are custom shaders on top of 8K NASA maps, which is what makes the Earth look real.</p><p class="cs-trade"><b>Trade-off</b> More GPU work, so heavy 3D code is split into its own chunk and there&#x27;s a fallback when WebGL isn&#x27;t available.</p></article></div></section>
+    
+    <section class="cs-sec"><h2>By the numbers</h2><dl class="cs-numbers"><div><dt>8K</dt><dd>NASA Earth day, night and cloud maps</dd></div><div><dt>15s</dt><dd>between live ISS position updates</dd></div><div><dt>10</dt><dd>open NASA Earth events on the globe</dd></div></dl></section>
+    <nav class="cs-next" aria-label="Next case study"><span>Next case study</span><a href="/work/unicommand">UniCommand →</a></nav>
+  </main>
+  <footer class="footer"><span>© 2026 David Emmanuel</span><a href="/#contact">Get in touch →</a></footer>
+  <script>
+    (function(){var r=document.documentElement,b=document.querySelectorAll("[data-theme-toggle]");function s(t){r.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}b.forEach(function(x){x.setAttribute("aria-pressed",String(t==="dark"))})}s(r.dataset.theme||"light");b.forEach(function(x){x.addEventListener("click",function(){s(r.dataset.theme==="dark"?"light":"dark")})})})();
+  </script>
+</body>
+</html>

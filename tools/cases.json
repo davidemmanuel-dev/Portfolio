@@ -223,5 +223,77 @@
     "traffic cache per trip"
    ]
   ]
+ },
+ {
+  "slug": "orbit",
+  "title": "Orbit",
+  "kind": "3D web experience \u00b7 Live",
+  "year": "2026",
+  "lead": "An interactive 3D Earth in the browser. Real NASA day, night and cloud maps, sunlight placed by the current UTC time, a live ISS tracker and open NASA Earth events pinned to the globe.",
+  "facts": [
+   [
+    "Role",
+    "Designer & developer, solo"
+   ],
+   [
+    "Stack",
+    "React \u00b7 TypeScript \u00b7 Three.js \u00b7 React Three Fiber \u00b7 Vite"
+   ],
+   [
+    "Status",
+    "Live on Vercel"
+   ]
+  ],
+  "live": "https://orbit-orcin-mu-79.vercel.app",
+  "code": "https://github.com/davidemmanuel-dev/orbit",
+  "hero": "/img/orbit.webp",
+  "problem": [
+   "Most Earth and space visuals on the web are static pictures, or heavy apps you have to install.",
+   "I wanted a live Earth you can spin in a browser tab on an ordinary laptop: lit by the real sun, showing where the ISS is right now and what's happening on the planet."
+  ],
+  "built": [
+   "Photoreal Earth with custom shaders: atmosphere glow, night-side city lights and moving clouds",
+   "Sunlight placed by the current UTC time, with controls to scrub the hour",
+   "Live ISS tracker and open NASA EONET events (wildfires, storms, volcanoes) on the globe",
+   "Orbiting Moon, clickable landmarks and camera focus",
+   "Zen mode, Capture mode, ambient audio and a WebGL fallback"
+  ],
+  "figure": [
+   "/img/case/orbit-hero.webp",
+   1200,
+   750,
+   "Orbit's opening view: the Earth lit by the real sun, with the Moon and live event markers"
+  ],
+  "decisions": [
+   [
+    "Never show an empty globe",
+    "If the ISS or NASA EONET feeds fail, Orbit switches to a simulated ISS orbit and a saved set of events instead of showing an error.",
+    "The fallback isn't live, so it's labelled as such."
+   ],
+   [
+    "Real sun, worked out in the browser",
+    "Solar declination and the point under the sun are calculated from the current UTC time, so day and night on the globe match the real world.",
+    "An approximation, accurate enough to see but not for navigation."
+   ],
+   [
+    "Shaders instead of stock materials",
+    "Atmosphere, city lights and clouds are custom shaders on top of 8K NASA maps, which is what makes the Earth look real.",
+    "More GPU work, so heavy 3D code is split into its own chunk and there's a fallback when WebGL isn't available."
+   ]
+  ],
+  "numbers": [
+   [
+    "8K",
+    "NASA Earth day, night and cloud maps"
+   ],
+   [
+    "15s",
+    "between live ISS position updates"
+   ],
+   [
+    "10",
+    "open NASA Earth events on the globe"
+   ]
+  ]
  }
 ]

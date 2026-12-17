@@ -18,7 +18,7 @@ window.PORTFOLIO = {
   askEnabled: true,                         // "Ask about me" chat (Gemini free tier via GEMINI_API_KEY in Vercel)
   formKey: "bcece03c-e5ee-4647-a393-9e9a8af17122",                              // Web3Forms access key; empty = the form opens your email app instead
   github: "davidemmanuel-dev",        // used for "Latest on GitHub"
-  repoNames: { "university-command-center": "UniCommand", "VERO": "Vero", "Hop": "Hop" },
+  repoNames: { "university-command-center": "UniCommand", "VERO": "Vero", "Hop": "Hop", "orbit": "Orbit" },
   resumeUrl: "/david-emmanuel-cv.pdf",
   bookingUrl: "#",
   sourceUrl: "#",
@@ -38,7 +38,7 @@ window.PORTFOLIO = {
 
   stats: [
     { value: "1,000+", label: "Automated tests on UniCommand" },
-    { value: "3",      label: "Featured builds" },
+    { value: "4",      label: "Featured builds" },
     { value: "<1s",    label: "Target load time" }
   ],
 
@@ -110,6 +110,27 @@ window.PORTFOLIO = {
         note: "Trade-off: if live traffic fails or takes over 2.5 seconds, Hop falls back to its own Lagos model, so a plan always comes back.",
         metric: "Traffic cached 5 min per trip"
       }
+    },
+    {
+      title: "Orbit",
+      type: "3D web experience · Live",
+      year: "2026",
+      description: "An interactive 3D Earth in the browser: real NASA day, night and cloud maps, sunlight placed by the current UTC time, a live ISS tracker and open NASA Earth events pinned to the globe.",
+      problem: 'Most space and Earth visuals online are static pictures or heavy apps. I wanted a real, live Earth you can explore in a browser tab, on an ordinary laptop.',
+      built: 'A WebGL Earth with custom shaders for atmosphere, city lights and clouds, the sun placed by real UTC time, a live ISS tracker, NASA EONET events, an orbiting Moon, landmarks, and Zen and Capture modes.',
+      stack: ["React", "TypeScript", "Three.js", "React Three Fiber"],
+      live: "https://orbit-orcin-mu-79.vercel.app",
+      code: "https://github.com/davidemmanuel-dev/orbit",
+      image: "img/orbit.webp",
+      caseUrl: "/work/orbit",
+      statusCheck: true,
+      logic: {
+        flow: [["Browser", "React · WebGL"], ["Scene", "Three.js · custom shaders"], ["Live data", "ISS position · NASA EONET"]],
+        links: ["React Three Fiber", "fetch every 15s"],
+        extra: ["Sun position", "worked out from the current UTC time"],
+        note: "Trade-off: if the ISS or NASA feeds fail, Orbit switches to a simulated orbit and saved events, so the globe never goes empty.",
+        metric: "8K NASA Earth textures"
+      }
     }
   ],
 
@@ -119,7 +140,7 @@ window.PORTFOLIO = {
 
   // Each item can name an icon file from img/icons/ ("name|icon").
   skills: [
-    { group: "Front end",   items: ["HTML|html5", "CSS|css", "JavaScript|javascript", "TypeScript|typescript", "React|react", "Next.js|nextdotjs", "Tailwind CSS|tailwindcss", "Vite|vite"] },
+    { group: "Front end",   items: ["HTML|html5", "CSS|css", "JavaScript|javascript", "TypeScript|typescript", "React|react", "Next.js|nextdotjs", "Tailwind CSS|tailwindcss", "Vite|vite", "Three.js"] },
     { group: "Back end",    items: ["Python|python", "Node.js|nodedotjs", "Express.js|express", "Django|django", "FastAPI|fastapi", "PostgreSQL|postgresql", "SQLite|sqlite", "Supabase|supabase"] },
     { group: "Test & ship", items: ["Playwright", "Git & GitHub|git", "Vercel|vercel", "Claude Code|claude"] }
   ],
