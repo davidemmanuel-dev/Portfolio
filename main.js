@@ -210,7 +210,7 @@
   /* ---------- the X-ray lens ---------- */
   const hero = $(".hero"), heroIn = $("[data-hero]"), layer = $(".xr-layer"), ring = $(".xr-ring");
   const fine = matchMedia("(hover: hover) and (pointer: fine)");
-  let ann, cur = { x: 0, y: 0 }, goal = { x: 0, y: 0 }, R = 220, target = null, raf = 0, built = false;
+  let ann, cur = { x: 0, y: 0 }, goal = { x: 0, y: 0 }, rest = { x: 0, y: 0 }, R = 220, target = null, raf = 0, built = false;
   const px = (v) => parseFloat(v) || 0;
   const build = () => {
     layer.innerHTML = "";
@@ -219,11 +219,14 @@
     $$("[id]", clone).forEach((n) => n.removeAttribute("id"));
     ann = document.createElement("div"); ann.className = "xr-ann";
     layer.append(clone, ann);
-    R = Math.round(Math.min(230, Math.max(150, innerWidth * 0.16)));
+    // rest in the empty space right of the headline, shrinking if that space is narrow
+    const b = hero.getBoundingClientRect(), h = $(".display").getBoundingClientRect();
+    const textRight = Math.max(...$$(".display .line").map((l) => { const r = document.createRange(); r.selectNodeContents(l); return r.getBoundingClientRect().right; })) - b.left;
+    const free = b.width - textRight;
+    R = Math.round(Math.min(230, Math.max(150, innerWidth * 0.16), Math.max(110, free / 2 - 16)));
+    rest = { x: b.width - Math.max(R + 16, free / 2), y: h.top - b.top + h.height / 2 };
     layer.style.setProperty("--lr", `${R}px`); ring.style.setProperty("--lr", `${R}px`);
-    const h = $(".display").getBoundingClientRect(), b = hero.getBoundingClientRect();
-    goal = { x: h.left - b.left + h.width * 0.6, y: h.top - b.top + h.height * 0.38 };
-    if (!built) cur = { ...goal };
+    cur = { ...rest }; goal = { ...rest };
     built = true; annotate($(".display")); move();
   };
   const annotate = (el) => {
@@ -239,7 +242,7 @@
       <div class="xr-spec" data-spec>${spec}</div>`;
     placeSpec();
   };
-  const placeSpec = () => { const s = $("[data-spec]", ann); if (s) { s.style.left = `${cur.x - R * 0.62}px`; s.style.top = `${cur.y + R * 0.12}px`; } };
+  const placeSpec = () => { const s = $("[data-spec]", ann); if (s) { s.style.left = `${cur.x - R * 0.62}px`; s.style.top = `${cur.y + R * (R < 170 ? -0.3 : 0.12)}px`; } };
   const move = () => {
     layer.style.setProperty("--lx", `${cur.x}px`); layer.style.setProperty("--ly", `${cur.y}px`);
     ring.style.setProperty("--lxp", `${cur.x}px`); ring.style.setProperty("--lyp", `${cur.y}px`);
@@ -260,6 +263,12 @@
     goal = { x: e.clientX - b.left, y: e.clientY - b.top };
     const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest("[data-xr]");
     if (hit && heroIn.contains(hit)) annotate(hit);
+    if (!raf) raf = requestAnimationFrame(loop);
+  });
+  // leaving the hero sends the lens back, so it never parks on the headline
+  hero.addEventListener("pointerleave", () => {
+    if (!built) return;
+    goal = { ...rest }; annotate($(".display"));
     if (!raf) raf = requestAnimationFrame(loop);
   });
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { target = null; enableLens(); }, 150); });

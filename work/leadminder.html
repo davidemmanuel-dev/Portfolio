@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeadMinder case study · David Emmanuel</title>
+  <meta name="description" content="A lead-tracking app for small businesses that sell on WhatsApp. It keeps clients, deals and quotations in one place and shows who to follow up today, late ones first.">
+  <meta name="theme-color" content="#f3f0e8">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+  <link rel="canonical" href="https://davidemmanuel-dev.vercel.app/work/leadminder">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="LeadMinder · case study by David Emmanuel">
+  <meta property="og:description" content="A lead-tracking app for small businesses that sell on WhatsApp. It keeps clients, deals and quotations in one place and shows who to follow up today, late ones first.">
+  <meta property="og:url" content="https://davidemmanuel-dev.vercel.app/work/leadminder">
+  <meta property="og:image" content="https://davidemmanuel-dev.vercel.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Geist+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav scrolled">
+    <a class="logo" href="/" aria-label="David Emmanuel, home"><span>David Emmanuel</span><span class="dot">.</span></a>
+    <div class="nav-tools">
+      <button class="pill theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode"><span class="moon" aria-hidden="true"></span></button>
+      <a class="pill" href="/#work">← All work</a>
+    </div>
+  </header>
+  <main id="main" class="case">
+    <section class="cs-hero">
+      <p class="kind">Web app · Live · 2026</p>
+      <h1>LeadMinder<span class="dot">.</span></h1>
+      <p class="cs-lead">A lead-tracking app for small businesses that sell on WhatsApp. It keeps clients, deals and quotations in one place and shows who to follow up today, late ones first.</p>
+      <div class="links"><a class="link primary" href="https://leadminder.com.ng" target="_blank" rel="noopener">Visit live site ↗</a></div>
+      <dl class="cs-facts"><div><dt>Role</dt><dd>Designer &amp; developer, solo</dd></div><div><dt>Stack</dt><dd>Next.js 16 · TypeScript · Supabase · Tailwind CSS · Vercel</dd></div><div><dt>Status</dt><dd>Live at leadminder.com.ng</dd></div></dl>
+      <div class="shot cover cs-cover"><img src="/img/leadminder.webp" width="1232" height="600" alt="LeadMinder: landing page and the product in use" fetchpriority="high"></div>
+    </section>
+    <section class="cs-sec"><h2>The problem</h2><div class="cs-body"><p>Small businesses often sell in chats and phone calls. The hard part is remembering who asked for a price, who still owes a deposit, and who to get back to.</p><p>I wanted something simpler than a full sales system: one list that says who is waiting today, and that works on an ordinary phone.</p></div></section>
+    <section class="cs-sec"><h2>What it does</h2><div class="cs-body"><ul class="cs-list"><li>Today list of follow-ups: late, today and coming up</li><li>Clients with notes and history, and import from a spreadsheet</li><li>Deals moved from stage to stage with one tap, with undo</li><li>Quotations with the business&#x27;s logo, ready to save as PDF</li><li>Ready-made WhatsApp messages, and shared access for a team</li></ul></div></section>
+    <figure class="cs-fig "><img src="/img/case/leadminder-today.webp" width="1200" height="750" alt="LeadMinder&#x27;s landing page, with an example of the Today list" loading="lazy" decoding="async"><figcaption>LeadMinder&#x27;s landing page, with an example of the Today list</figcaption></figure>
+    <section class="cs-sec"><h2>Key decisions</h2><div class="cs-body cs-decisions"><article><h3>The database decides who sees what</h3><p>Every table has row-level security tied to workspace membership, so one business can&#x27;t read another&#x27;s clients even if the app has a bug.</p><p class="cs-trade"><b>Trade-off</b> More rules to write and test for every new table.</p></article><article><h3>Totals are worked out in the database</h3><p>Deal and quotation totals are calculated in PostgreSQL as exact decimals. The app only formats them, so money never picks up rounding errors in the browser.</p><p class="cs-trade"><b>Trade-off</b> Changing how a total works means a database migration.</p></article><article><h3>One tap instead of drag and drop</h3><p>Deals change stage with a tap and an undo, because dragging cards is awkward on a phone.</p><p class="cs-trade"><b>Trade-off</b> It looks less like a classic sales board.</p></article></div></section>
+    
+    <section class="cs-sec"><h2>By the numbers</h2><dl class="cs-numbers"><div><dt>345</dt><dd>database checks, including access between businesses</dd></div><div><dt>5</dt><dd>main tabs on a phone</dd></div><div><dt>3</dt><dd>roles: owner, admin and member</dd></div></dl></section>
+    <nav class="cs-next" aria-label="Next case study"><span>Next case study</span><a href="/work/unicommand">UniCommand →</a></nav>
+  </main>
+  <footer class="footer"><span>© 2026 David Emmanuel</span><a href="/#contact">Get in touch →</a></footer>
+  <script>
+    (function(){var r=document.documentElement,b=document.querySelectorAll("[data-theme-toggle]");function s(t){r.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}b.forEach(function(x){x.setAttribute("aria-pressed",String(t==="dark"))})}s(r.dataset.theme||"light");b.forEach(function(x){x.addEventListener("click",function(){s(r.dataset.theme==="dark"?"light":"dark")})})})();
+  </script>
+</body>
+</html>

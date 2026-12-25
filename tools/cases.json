@@ -1,5 +1,77 @@
 [
  {
+  "slug": "leadminder",
+  "title": "LeadMinder",
+  "kind": "Web app \u00b7 Live",
+  "year": "2026",
+  "lead": "A lead-tracking app for small businesses that sell on WhatsApp. It keeps clients, deals and quotations in one place and shows who to follow up today, late ones first.",
+  "facts": [
+   [
+    "Role",
+    "Designer & developer, solo"
+   ],
+   [
+    "Stack",
+    "Next.js 16 \u00b7 TypeScript \u00b7 Supabase \u00b7 Tailwind CSS \u00b7 Vercel"
+   ],
+   [
+    "Status",
+    "Live at leadminder.com.ng"
+   ]
+  ],
+  "live": "https://leadminder.com.ng",
+  "code": "",
+  "hero": "/img/leadminder.webp",
+  "problem": [
+   "Small businesses often sell in chats and phone calls. The hard part is remembering who asked for a price, who still owes a deposit, and who to get back to.",
+   "I wanted something simpler than a full sales system: one list that says who is waiting today, and that works on an ordinary phone."
+  ],
+  "built": [
+   "Today list of follow-ups: late, today and coming up",
+   "Clients with notes and history, and import from a spreadsheet",
+   "Deals moved from stage to stage with one tap, with undo",
+   "Quotations with the business's logo, ready to save as PDF",
+   "Ready-made WhatsApp messages, and shared access for a team"
+  ],
+  "figure": [
+   "/img/case/leadminder-today.webp",
+   1200,
+   750,
+   "LeadMinder's landing page, with an example of the Today list"
+  ],
+  "decisions": [
+   [
+    "The database decides who sees what",
+    "Every table has row-level security tied to workspace membership, so one business can't read another's clients even if the app has a bug.",
+    "More rules to write and test for every new table."
+   ],
+   [
+    "Totals are worked out in the database",
+    "Deal and quotation totals are calculated in PostgreSQL as exact decimals. The app only formats them, so money never picks up rounding errors in the browser.",
+    "Changing how a total works means a database migration."
+   ],
+   [
+    "One tap instead of drag and drop",
+    "Deals change stage with a tap and an undo, because dragging cards is awkward on a phone.",
+    "It looks less like a classic sales board."
+   ]
+  ],
+  "numbers": [
+   [
+    "345",
+    "database checks, including access between businesses"
+   ],
+   [
+    "5",
+    "main tabs on a phone"
+   ],
+   [
+    "3",
+    "roles: owner, admin and member"
+   ]
+  ]
+ },
+ {
   "slug": "unicommand",
   "title": "UniCommand",
   "kind": "Web app \u00b7 Live",
@@ -20,7 +92,7 @@
    ]
   ],
   "live": "https://unicommand.com.ng",
-  "code": "",
+  "code": "https://github.com/davidemmanuel-dev/university-command-center",
   "hero": "/img/unicommand.webp",
   "problem": [
    "Nigerian university students track grades, deadlines and revision across spreadsheets, WhatsApp groups and paper. Working out a CGPA by hand is slow and easy to get wrong, and most study apps aren't built around the Nigerian grading system.",
@@ -91,7 +163,7 @@
    ]
   ],
   "live": "",
-  "code": "",
+  "code": "https://github.com/davidemmanuel-dev/VERO",
   "hero": "/img/vero.webp",
   "problem": [
    "Hosted AI assistants keep your conversations, files and memory on someone else's servers, and tools that act for you can change things without asking.",
@@ -174,7 +246,7 @@
    ]
   ],
   "live": "",
-  "code": "",
+  "code": "https://github.com/3codedevs/Hop",
   "hero": "/img/hop.webp",
   "problem": [
    "In Lagos the same trip can take wildly different times depending on when you leave, and the cheapest way to travel changes through the day.",
@@ -245,7 +317,7 @@
    ]
   ],
   "live": "https://orbit-orcin-mu-79.vercel.app",
-  "code": "",
+  "code": "https://github.com/davidemmanuel-dev/orbit",
   "hero": "/img/orbit.webp",
   "problem": [
    "Most Earth and space visuals on the web are static pictures, or heavy apps you have to install.",

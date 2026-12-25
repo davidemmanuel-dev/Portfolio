@@ -31,6 +31,7 @@ Hand-built with plain HTML, CSS and JavaScript (no framework), hosted on Vercel.
 ```bash
 python3 tools/build_cases.py      # work/*.html
 python3 tools/build_notes.py      # notes/*.html (drafts skipped)
+node tools/build_cv.js            # david-emmanuel-cv.pdf
 node tools/build_profile.js       # api/_profile.js for the chat
 node tools/prerender.js          # writes content.js into index.html for no-JS readers (run last)
 
