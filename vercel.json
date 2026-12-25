@@ -28,7 +28,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-dS6q6TED8GW1ZRCZ0C+yRhZG22FBUka+Nk0TmjXRvwQ=' 'sha256-LtDyO3np7EPfTOk1XQurQqKu9YJykeAqJ+Atx+seisU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://api.github.com https://unicommand.com.ng https://orbit-orcin-mu-79.vercel.app; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'sha256-dS6q6TED8GW1ZRCZ0C+yRhZG22FBUka+Nk0TmjXRvwQ=' 'sha256-LtDyO3np7EPfTOk1XQurQqKu9YJykeAqJ+Atx+seisU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://api.github.com https://unicommand.com.ng https://leadminder.com.ng https://orbit-orcin-mu-79.vercel.app; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
         },
         {
           "key": "X-Content-Type-Options",

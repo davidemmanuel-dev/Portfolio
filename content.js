@@ -9,7 +9,7 @@
 window.PORTFOLIO = {
   name: "David Emmanuel",
   domain: "David Emmanuel",                  // shown as the logo
-  role: "Full-stack Developer | AI Automation",
+  role: "Frontend Developer | AI Automation",
   location: "Ibadan, Nigeria",
   available: "Open to remote roles, internships & freelance",
   headline: ["I design it.", "Then I", "build it."],
@@ -30,15 +30,15 @@ window.PORTFOLIO = {
   ],
 
   about: [
-    "I'm David Emmanuel, a full-stack developer in Ibadan, Nigeria, and a Computer Science student at Miva Open University.",
-    "I build web products and AI automations for problems I see around me: a study website that Nigerian university students use for their GPA and exam prep, a private AI assistant that runs on my own server, and a trip planner for Lagos commuters.",
+    "I'm David Emmanuel, a frontend developer in Ibadan, Nigeria, and a Computer Science student at Miva Open University.",
+    "I build web products and AI automations for problems I see around me: a lead tracker for small businesses, a study website that Nigerian university students use for their GPA and exam prep, a private AI assistant that runs on my own server, and a trip planner for Lagos commuters.",
     "I care about fast pages, real security and tests on every change.",
     "I'm looking for remote roles, internships and freelance work where I can ship real products with a team."
   ],
 
   stats: [
     { value: "1,000+", label: "Automated tests on UniCommand" },
-    { value: "4",      label: "Featured builds" },
+    { value: "5",      label: "Featured builds" },
     { value: "<1s",    label: "Target load time" }
   ],
 
@@ -51,6 +51,27 @@ window.PORTFOLIO = {
 
   projects: [
     {
+      title: "LeadMinder",
+      type: "Web app · Live",
+      year: "2026",
+      description: "A lead-tracking app for small businesses that sell on WhatsApp: clients, deals and quotations in one place, with a Today list of who to follow up, late ones first.",
+      problem: 'Small businesses sell in chats and calls, so it\'s easy to lose track of who is waiting for a price or a reply, and the sale goes quiet.',
+      built: 'A phone-friendly app that keeps clients, deals and quotations together and shows who to follow up each day, late ones first, with ready-made WhatsApp messages and shared team access.',
+      stack: ["Next.js", "TypeScript", "Supabase", "Vercel"],
+      live: "https://leadminder.com.ng",
+      code: "",                               // the repo is private; add its link here if it goes public
+      image: "img/leadminder.webp",
+      caseUrl: "/work/leadminder",
+      statusCheck: true,
+      logic: {
+        flow: [["Browser", "Phone or computer"], ["Next.js 16", "on Vercel"], ["PostgreSQL", "on Supabase"]],
+        links: ["HTTPS", "row-level security"],
+        extra: ["Team access", "roles checked in the database"],
+        note: "Trade-off: access rules live in the database, not only in the app, so even a bug in the app can't show one business another's clients.",
+        metric: "345 database checks in CI"
+      }
+    },
+    {
       title: "UniCommand",
       type: "Web app · Live",
       year: "2026",
@@ -59,7 +80,7 @@ window.PORTFOLIO = {
       built: 'A free website with a GPA and CGPA calculator, a target CGPA planner, deadlines, a study planner, and AI quizzes and flashcards from students\' own notes, with every student table locked down by row-level security.',
       stack: ["Django", "PostgreSQL", "Supabase", "Vercel"],
       live: "https://unicommand.com.ng",
-      code: "",
+      code: "https://github.com/davidemmanuel-dev/university-command-center",
       image: "img/unicommand.webp",
       caseUrl: "/work/unicommand",
       statusCheck: true,
@@ -80,7 +101,7 @@ window.PORTFOLIO = {
       built: 'A private assistant on my own server: streaming chat, notes and reminders, document search with citations, and a memory it only keeps when I approve. Any tool that changes data waits for my OK.',
       stack: ["Next.js", "FastAPI", "Claude Agent SDK", "SQLite"],
       live: "",
-      code: "",
+      code: "https://github.com/davidemmanuel-dev/VERO",
       image: "img/vero.webp",
       caseUrl: "/work/vero",
       logic: {
@@ -100,7 +121,7 @@ window.PORTFOLIO = {
       built: 'With the 3codedevs team, a planner that compares BRT, trains, danfo, keke, ride-hailing and car rental for your trip, and still returns a plan when live traffic data is slow.',
       stack: ["React", "TypeScript", "Vite", "MapLibre"],
       live: "",
-      code: "",
+      code: "https://github.com/3codedevs/Hop",
       image: "img/hop.webp",
       caseUrl: "/work/hop",
       logic: {
@@ -120,7 +141,7 @@ window.PORTFOLIO = {
       built: 'A WebGL Earth with custom shaders for atmosphere, city lights and clouds, the sun placed by real UTC time, a live ISS tracker, NASA EONET events, an orbiting Moon, landmarks, and Zen and Capture modes.',
       stack: ["React", "TypeScript", "Three.js", "React Three Fiber"],
       live: "https://orbit-orcin-mu-79.vercel.app",
-      code: "",
+      code: "https://github.com/davidemmanuel-dev/orbit",
       image: "img/orbit.webp",
       caseUrl: "/work/orbit",
       statusCheck: true,
@@ -146,6 +167,8 @@ window.PORTFOLIO = {
   ],
 
   experience: [
+    { role: "Designer & developer, LeadMinder", org: "leadminder.com.ng", period: "2026 — Now",
+      text: "Designed and built a lead-tracking app for small businesses, from the phone-first screens to the database access rules." },
     { role: "Founder & developer, UniCommand", org: "unicommand.com.ng", period: "2026 — Now",
       text: "Designed and built a study website for Nigerian university students, from database security to the AI study tools." },
     { role: "Builder, Vero", org: "Personal AI assistant", period: "2026 — Now",
