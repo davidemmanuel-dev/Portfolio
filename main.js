@@ -393,6 +393,15 @@
   const form = $("[data-form]");
   if (form) {
     const st = $(".cform-status", form);
+    // the blanks in the sentence grow with what is typed; a long message drops to smaller type
+    const auto = CSS.supports("field-sizing", "content"), fields = $$(".say input, .say textarea", form);
+    const fit = () => fields.forEach((f) => {
+      const area = f.tagName === "TEXTAREA";
+      f.classList.toggle("long", f.value.length > (area ? 60 : 17));
+      if (auto) return;
+      if (area) { f.style.height = "auto"; f.style.height = `${f.scrollHeight}px`; } else f.style.width = `${(f.value || f.placeholder).length * .6 + .3}em`;
+    });
+    form.addEventListener("input", fit); form.addEventListener("change", fit); form.addEventListener("reset", () => setTimeout(fit)); fit();
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!form.checkValidity()) { form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake"); form.reportValidity(); return; }
