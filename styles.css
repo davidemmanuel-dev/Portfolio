@@ -410,7 +410,6 @@ body.bp .contact { background: transparent; }
   border: 0; border-radius: 999px; background: var(--night); color: var(--day); font: 600 14px var(--mono); cursor: pointer;
   box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .08); transition: transform .2s var(--ease), opacity .25s; }
 .ask-fab:hover { transform: translateY(-2px); }
-.ask-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sig); box-shadow: 0 0 0 4px rgba(245, 70, 26, .25); }
 body.ask-open .ask-fab, .ask-fab.away { opacity: 0; pointer-events: none; }
 .ask { position: fixed; left: 20px; bottom: 20px; top: auto; right: auto; margin: 0; z-index: 70; width: min(400px, calc(100vw - 24px)); max-height: min(600px, calc(100dvh - 100px));
   padding: 0; border: 1px solid #333; border-radius: 20px; background: #1c1c1c; color: #e8e4dc; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .6); flex-direction: column; overflow: hidden; }
@@ -438,7 +437,6 @@ body.ask-open .ask-fab, .ask-fab.away { opacity: 0; pointer-events: none; }
 @media (max-width: 560px) {
   .ask-fab { left: 12px; bottom: 12px; min-height: 44px; gap: 8px; padding: 0 14px 0 12px; font-size: 13px; }
   .ask-more { display: none; }
-  .ask-fab .ask-dot { width: 8px; height: 8px; box-shadow: 0 0 0 3px rgba(245, 70, 26, .25); }
   .ask { left: 12px; bottom: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .ask-msg.wait span { animation: none; } .ask-fab { transition: none; } }
@@ -472,3 +470,55 @@ body.bp .ask-fab { background: #fff; color: var(--bp); }
   .cv-pill { display: none; }
   .eyebrow .nw { white-space: normal; }
 }
+
+/* ---------- playful motion ----------
+   Entrances run only under .js, which main.js leaves off for reduced motion.
+   Hover effects are for a real mouse, so nothing sticks after a tap. */
+:root { --spring: cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes wiggle { 0%, 100% { rotate: 0deg; } 20% { rotate: -5deg; } 45% { rotate: 4deg; } 70% { rotate: -2.5deg; } 88% { rotate: 1.5deg; } }
+@keyframes hop { 0%, 100% { translate: 0 0; } 40% { translate: 0 -10px; } 70% { translate: 0 2px; } }
+@keyframes shake { 0%, 100% { translate: 0 0; } 15%, 55% { translate: -8px 0; } 35%, 75% { translate: 7px 0; } 90% { translate: -3px 0; } }
+@keyframes line-in { from { transform: translateY(34px) rotate(2.5deg); } }
+@keyframes blink-eye { 0%, 94%, 100% { scale: 1 1; } 97% { scale: 1 .1; } }
+
+/* hero lines spring up one after another */
+.js [data-hero] .display .line { transform-origin: 0 100%; animation: line-in .75s var(--spring) backwards; }
+.js [data-hero] .display .line:nth-child(2) { animation-delay: .08s; } .js [data-hero] .display .line:nth-child(3) { animation-delay: .16s; }
+
+/* cards pop in, step cards land slightly tilted like paper notes */
+.js .card.reveal { transform: translateY(44px) scale(.95) rotate(-1.2deg); transition: opacity .5s, transform .75s var(--spring), background .35s var(--ease), color .35s; }
+.js .card.reveal:nth-child(even) { transform: translateY(44px) scale(.95) rotate(1.2deg); transition-delay: .08s, .08s, 0s, 0s; }
+.js .card.reveal.in { transform: none; }
+.process li { --tilt: -1.6deg; }
+.process li:nth-child(2) { --tilt: 1.2deg; --d: .08s; } .process li:nth-child(3) { --tilt: -1deg; --d: .16s; } .process li:nth-child(4) { --tilt: 1.8deg; --d: .24s; }
+.js .process li.reveal { transform: translateY(50px) rotate(calc(var(--tilt) * 5)); transition: opacity .4s var(--d, 0s), transform .7s var(--spring) var(--d, 0s); }
+.js .process li.reveal.in { transform: rotate(var(--tilt)); }
+
+/* stack: pills drop in and settle at small angles */
+.stack-row li { --tilt: -2deg; }
+.stack-row li:nth-child(2) { --tilt: 1.5deg; --d: .05s; } .stack-row li:nth-child(3) { --tilt: -1deg; --d: .1s; } .stack-row li:nth-child(4) { --tilt: 2.2deg; --d: .15s; }
+.stack-row li:nth-child(5) { --tilt: -1.6deg; --d: .2s; } .stack-row li:nth-child(6) { --tilt: 1deg; --d: .25s; } .stack-row li:nth-child(7) { --tilt: -2.2deg; --d: .3s; }
+.stack-row li:nth-child(8) { --tilt: 1.8deg; --d: .35s; } .stack-row li:nth-child(9) { --tilt: -1.2deg; --d: .4s; }
+.js .stack-row li { opacity: 0; transform: translateY(-80px) rotate(calc(var(--tilt) * 6)); transition: opacity .3s var(--d, 0s), transform .65s var(--spring) var(--d, 0s); }
+.js .stack-row.in li { opacity: 1; transform: rotate(var(--tilt)); }
+
+/* buttons lift off a solid shadow and press back down */
+.btn, .link { transition: transform .2s var(--spring), box-shadow .2s var(--ease), background .2s, color .2s; }
+@media (hover: hover) {
+  .btn:hover, .link:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--sig); }
+  .cf-send:hover { box-shadow: 4px 4px 0 var(--day); }
+  .stack-row li:hover { animation: hop .45s var(--ease), wiggle .45s var(--ease); }
+  .js .process li.reveal.in:hover { transform: translateY(-6px); transition-delay: 0s; }
+  .shot.cover img { transition: transform .6s var(--ease); }
+  .card:hover .shot.cover img { transform: scale(1.04); }
+}
+.btn:active, .link:active { transform: translate(1px, 1px); box-shadow: 0 0 0 var(--sig); }
+
+/* the chat button watches the cursor, blinks, and waves when it appears */
+.ask-fab:not(.away) { animation: wiggle .7s .35s var(--ease); }
+.eyes { display: inline-flex; gap: 3px; animation: blink-eye 5s infinite; }
+.eyes i { width: 15px; height: 15px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+.eyes i::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--sig); transform: translate(var(--ex, 0px), var(--ey, 0px)); transition: transform .12s linear; }
+.bp .eyes i { background: var(--bp); }
+
+.cform.shake { animation: shake .45s var(--ease); }
