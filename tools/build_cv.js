@@ -7,7 +7,7 @@ const root = path.join(__dirname, "..");
 const EMAIL = "jordandavid1812@gmail.com";
 const contact = [[EMAIL, `mailto:${EMAIL}`], ["davidemmanuel-dev.vercel.app", "https://davidemmanuel-dev.vercel.app/"],
   ["github.com/davidemmanuel-dev", "https://github.com/davidemmanuel-dev"], ["linkedin.com/in/david-emmanuel-dev", "https://www.linkedin.com/in/david-emmanuel-dev"]];
-const summary = "Frontend developer and Computer Science student who builds and ships real products and AI automations: a lead tracker for small businesses, a live study website for Nigerian university students, a private self-hosted AI assistant, and a team-built commuter planner for Lagos. I care about security, testing and fast pages. Open to remote roles, internships and freelance work.";
+const summary = "Full-stack developer and Computer Science student who builds and ships real products and AI automations: a lead tracker for small businesses, a live study website for Nigerian university students, a private self-hosted AI assistant, and a team-built commuter planner for Lagos. I care about security, testing and fast pages. Open to remote roles, internships and freelance work.";
 const projects = [
   ["LeadMinder", "Designer & developer · Live web app", "2026 — Now", "leadminder.com.ng · Next.js 16 · TypeScript · Supabase · Vercel", [
     "Built a phone-friendly lead tracker for small businesses that sell on WhatsApp: clients, deals, quotations and a daily follow-up list.",
@@ -49,7 +49,7 @@ time { font: 400 8.6pt "Geist Mono"; color: #4a463f; }
 ul { list-style: none; } li { position: relative; padding-left: 12.7pt; margin-top: 2pt; } li::before { content: "•"; position: absolute; left: 1pt; color: #c2380f; }
 dl { display: grid; grid-template-columns: 79pt 1fr; row-gap: 2pt; } dt { font-weight: 800; }
 </style>
-<header><img src="data:image/png;base64,${icon}" alt=""><h1>David Emmanuel</h1><p class="role">Frontend Developer | AI Automation · Ibadan, Nigeria</p>
+<header><img src="data:image/png;base64,${icon}" alt=""><h1>David Emmanuel</h1><p class="role">Full-stack Developer | AI Automation · Ibadan, Nigeria</p>
 <p class="contact">${contact.map(([t, u]) => `<a href="${u}">${t}</a>`).join(" <i>/</i> ")}</p></header>
 <p>${e(summary)}</p><h2>Projects</h2>
 ${projects.map(([n, r, d, s, b]) => `<article><div class="top"><div><b>${n}</b><span>${e(r)}</span></div><time>${d}</time></div><p class="stack">${s}</p><ul>${b.map((x) => `<li>${e(x)}</li>`).join("")}</ul></article>`).join("")}
