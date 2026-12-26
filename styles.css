@@ -540,9 +540,11 @@ body.bp .ask-fab { background: #fff; color: var(--bp); }
 @media (hover: hover) { .wall li:hover .wall-card { background: var(--ink); color: var(--paper); } .wall li:hover small { color: inherit; } }
 .bp .wall-card { background: transparent; border: 1px solid rgba(255, 255, 255, .6); color: #fff; }
 
-/* About: large text that darkens word by word */
-.about-text { max-width: 800px; gap: 22px; font: 600 clamp(21px, 2.1vw, 30px)/1.32 var(--sans); letter-spacing: -.02em; color: var(--ink); }
-.about-text mark { background: var(--sig); color: #1a0800; border-radius: 8px; padding: 0 .28em .05em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* About: one large line that darkens word by word, then short notes */
+.about-text { flex: 1 1 560px; max-width: 820px; grid-template-columns: repeat(3, 1fr); gap: 40px 28px; }
+.about-text p { padding-top: 16px; border-top: 1px solid var(--hair); font: 400 16px/1.55 var(--sans); color: var(--soft); }
+.about-text p:first-child { grid-column: 1 / -1; padding: 0; border: 0; font: 800 clamp(30px, 3.9vw, 54px)/1.06 var(--sans); letter-spacing: -.04em; color: var(--ink); text-wrap: balance; }
+@media (max-width: 760px) { .about-text { grid-template-columns: 1fr; gap: 18px; } .about-text p { font-size: 17px; } .about-text p:first-child { margin-bottom: 10px; } }
 .w { opacity: .18; transition: opacity .35s; } .w.on { opacity: 1; }
 .bp .w { opacity: 1; }
 

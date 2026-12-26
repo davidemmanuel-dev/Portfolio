@@ -93,8 +93,7 @@
   }
 
   const about = P.about || [];
-  const marks = (P.aboutHighlights || []).map(esc);
-  fill("about", about.map((t) => `<p>${marks.reduce((h, m) => h.replace(m, `<mark>${m}</mark>`), esc(t))}</p>`).join(""));
+  fill("about", about.map((t) => `<p>${esc(t)}</p>`).join(""));
   fill("stats", (P.stats || []).map((s) => `<div class="reveal"><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join(""));
   fill("process", (P.process || []).map((s) => `<li class="reveal"><b>${esc(s.step)}</b><p>${esc(s.text)}</p></li>`).join(""));
   const exp = P.experience || [];
@@ -436,12 +435,13 @@
   /* ---------- About: words darken as you scroll ---------- */
   const aboutEl = $("[data-list=about]"); let words = [], total = 0, lit = 0;
   if (aboutEl && !reduced) {
-    $$("p", aboutEl).forEach((p) => { p.innerHTML = p.innerHTML.replace(/<mark>.*?<\/mark>[^\s<]*|[^\s<]+/g, (w) => `<span class="w">${w}</span>`); });
+    const p = $("p", aboutEl); // only the large first line
+    if (p) p.innerHTML = p.innerHTML.replace(/[^\s]+/g, (w) => `<span class="w">${w}</span>`);
     words = $$(".w", aboutEl); total = words.length;
   }
   const fillWords = () => {
     if (lit >= total) return;
-    const r = aboutEl.getBoundingClientRect(), k = (innerHeight * .85 - r.top) / (r.height + innerHeight * .3);
+    const r = aboutEl.firstElementChild.getBoundingClientRect(), k = (innerHeight * .85 - r.top) / (r.height + innerHeight * .3);
     for (const n = Math.min(total, Math.ceil(k * total)); lit < n; lit++) words[lit].classList.add("on");
   };
 
