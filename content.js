@@ -9,7 +9,7 @@
 window.PORTFOLIO = {
   name: "David Emmanuel",
   domain: "David Emmanuel",                  // shown as the logo
-  role: "Frontend Developer | AI Automation",
+  role: "Full-stack Developer | AI Automation",
   location: "Ibadan, Nigeria",
   available: "Open to remote roles, internships & freelance",
   headline: ["I design it.", "Then I", "build it."],
@@ -30,7 +30,7 @@ window.PORTFOLIO = {
   ],
 
   about: [
-    "I'm David Emmanuel, a frontend developer in Ibadan, Nigeria, and a Computer Science student at Miva Open University.",
+    "I'm David Emmanuel, a full-stack developer in Ibadan, Nigeria, and a Computer Science student at Miva Open University.",
     "I build web products and AI automations for problems I see around me: a lead tracker for small businesses, a study website that Nigerian university students use for their GPA and exam prep, a private AI assistant that runs on my own server, and a trip planner for Lagos commuters.",
     "I care about fast pages, real security and tests on every change.",
     "I'm looking for remote roles, internships and freelance work where I can ship real products with a team."
