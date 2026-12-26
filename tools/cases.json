@@ -147,7 +147,7 @@
   "title": "Vero",
   "kind": "AI assistant \u00b7 Self-hosted",
   "year": "2026",
-  "lead": "My own personal AI assistant that runs on my server. It chats, keeps notes, to-dos and reminders, searches my documents with citations, and remembers only what I approve. It asks before any tool changes my data.",
+  "lead": "My own personal AI assistant. It runs on my server and works on my PC and my phone. It chats, keeps notes, to-dos and reminders, searches my documents with citations, and remembers only what I approve. It asks before any tool changes my data.",
   "facts": [
    [
     "Role",
@@ -165,12 +165,14 @@
   "live": "",
   "code": "https://github.com/davidemmanuel-dev/VERO",
   "hero": "/img/vero.webp",
+  "hero_alt": "Vero in the browser and on a phone",
   "problem": [
    "Hosted AI assistants keep your conversations, files and memory on someone else's servers, and tools that act for you can change things without asking.",
    "I wanted an assistant I own end to end: my data in one file on my machine, any model I choose, and nothing that changes my data without my say-so."
   ],
   "built": [
    "Streaming chat with stop and resume, branches and versions",
+   "A phone version that installs to the home screen, with push notifications",
    "Notes, to-dos with reminders, web fetch and search as tools",
    "Document search with citations, and memory saved only with approval",
    "Accounts with invites, 2FA, data export and delete",
@@ -178,15 +180,15 @@
   ],
   "figure": [
    "/img/case/vero-app.webp",
-   1200,
-   750,
-   "Vero's home screen: chats, knowledge, memory, tasks and usage in one place"
+   1440,
+   900,
+   "Vero on a PC: chats on the left, everything else one click away"
   ],
   "figure2": [
    "/img/case/vero-approval.webp",
-   880,
-   300,
-   "A tool that changes data pauses for Allow once, Deny or Always allow"
+   1200,
+   750,
+   "Vero on a phone: the home screen, a tool waiting for my approval, and the finished reply"
   ],
   "decisions": [
    [
