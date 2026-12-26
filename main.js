@@ -45,7 +45,7 @@
     const ui = p.phones?.length
       ? `<div class="shot phones" style="--h:${h}">${p.phones.map((s, j) => `<img src="${esc(s.src)}" alt="${esc(s.alt || `${p.title} screen ${j + 1}`)}" loading="lazy" decoding="async" width="1082" height="2202">`).join("")}</div>`
       : p.image
-      ?`<div class="shot cover"><img src="${esc(p.image)}" alt="${esc(p.title)}: landing page and the product in use" loading="lazy" decoding="async" width="1232" height="600"></div>`
+      ?`<div class="shot cover"><img src="${esc(p.image)}" alt="${esc(p.imageAlt || `${p.title}: landing page and the product in use`)}" loading="lazy" decoding="async" width="1232" height="600"></div>`
       : `<div class="shot" style="--h:${h}"><div class="shot-bar"><i></i><i></i><i></i></div><div class="shot-title">${esc(p.title)}</div><div class="shot-grid"><i></i><i></i><i></i></div></div>`;
     const links = [real(p.caseUrl) && `<a class="link primary" href="${esc(p.caseUrl)}">Case study →</a>`,
                    real(p.live) && `<a class="link${real(p.caseUrl) ? "" : " primary"}" href="${esc(p.live)}" target="_blank" rel="noopener">Live Demo ↗</a>`,

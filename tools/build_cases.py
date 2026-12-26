@@ -38,15 +38,15 @@ CASES = [
   numbers=[("1,000+", "automated tests run before each release"), ("4", "core tools for students"), ("<1s", "target page load")],
  ),
  dict(slug="vero", title="Vero", kind="AI assistant · Self-hosted", year="2026",
-  lead="My own personal AI assistant that runs on my server. It chats, keeps notes, to-dos and reminders, searches my documents with citations, and remembers only what I approve. It asks before any tool changes my data.",
+  lead="My own personal AI assistant. It runs on my server and works on my PC and my phone. It chats, keeps notes, to-dos and reminders, searches my documents with citations, and remembers only what I approve. It asks before any tool changes my data.",
   facts=[("Role", "Designer & developer, solo"), ("Stack", "Next.js · FastAPI · Claude Agent SDK · SQLite"), ("Models", "Claude, or local models via any OpenAI-compatible server")],
   live="", code="https://github.com/davidemmanuel-dev/VERO",
-  hero="/img/vero.webp",
+  hero="/img/vero.webp", hero_alt="Vero on a laptop and on a phone",
   problem=["Hosted AI assistants keep your conversations, files and memory on someone else's servers, and tools that act for you can change things without asking.",
            "I wanted an assistant I own end to end: my data in one file on my machine, any model I choose, and nothing that changes my data without my say-so."],
-  built=["Streaming chat with stop and resume, branches and versions", "Notes, to-dos with reminders, web fetch and search as tools", "Document search with citations, and memory saved only with approval", "Accounts with invites, 2FA, data export and delete", "MCP connections, skills, presets and remappable shortcuts"],
-  figure=("/img/case/vero-app.webp", 1200, 750, "Vero's home screen: chats, knowledge, memory, tasks and usage in one place"),
-  figure2=("/img/case/vero-approval.webp", 880, 300, "A tool that changes data pauses for Allow once, Deny or Always allow"),
+  built=["Streaming chat with stop and resume, branches and versions", "A phone version that installs to the home screen, with push notifications", "Notes, to-dos with reminders, web fetch and search as tools", "Document search with citations, and memory saved only with approval", "Accounts with invites, 2FA, data export and delete", "MCP connections, skills, presets and remappable shortcuts"],
+  figure=("/img/case/vero-app.webp", 1440, 900, "Vero on a PC: chats on the left, everything else one click away"),
+  figure2=("/img/case/vero-approval.webp", 1200, 750, "Vero on a phone: the home screen, a tool waiting for my approval, and the finished reply"),
   decisions=[
    ("Every tool that changes data asks first", "Reading is automatic; writing pauses for Allow once, Deny or Always allow. Every call, allowed or not, goes into an audit log.", "A little friction on writes, in exchange for an assistant that can't act behind my back."),
    ("One provider registry for every model", "Claude runs through the Claude Agent SDK, and any OpenAI-compatible server (Ollama, OpenRouter) plugs into the same interface.", "Features have to work across models, so model-specific tricks stay optional."),
@@ -140,13 +140,13 @@ def page(c, nxt):
       <p class="cs-lead">{E(c["lead"])}</p>
       {f'<div class="links">{links}</div>' if links else ""}
       <dl class="cs-facts">{"".join(f"<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>" for k, v in c["facts"])}</dl>
-      <div class="shot cover cs-cover"><img src="{c["hero"]}" width="1232" height="600" alt="{E(c["title"])}: landing page and the product in use" fetchpriority="high"></div>
+      <div class="shot cover cs-cover"><img src="{c["hero"]}" width="1232" height="600" alt="{E(c.get("hero_alt", c["title"] + ": landing page and the product in use"))}" fetchpriority="high"></div>
     </section>
     <section class="cs-sec"><h2>The problem</h2><div class="cs-body">{"".join(f"<p>{E(p)}</p>" for p in c["problem"])}</div></section>
     <section class="cs-sec"><h2>What it does</h2><div class="cs-body"><ul class="cs-list">{"".join(f"<li>{E(b)}</li>" for b in c["built"])}</ul></div></section>
     {fig(c["figure"])}
     <section class="cs-sec"><h2>Key decisions</h2><div class="cs-body cs-decisions">{"".join(f'<article><h3>{E(t)}</h3><p>{E(w)}</p><p class="cs-trade"><b>Trade-off</b> {E(tr)}</p></article>' for t, w, tr in c["decisions"])}</div></section>
-    {fig(c["figure2"], "narrow") if c.get("figure2") else ""}
+    {fig(c["figure2"], "narrow" if c["figure2"][1] < 1000 else "") if c.get("figure2") else ""}
     <section class="cs-sec"><h2>By the numbers</h2><dl class="cs-numbers">{"".join(f"<div><dt>{E(n)}</dt><dd>{E(l)}</dd></div>" for n, l in c["numbers"])}</dl></section>
     <nav class="cs-next" aria-label="Next case study"><span>Next case study</span><a href="/work/{nxt["slug"]}">{E(nxt["title"])} →</a></nav>
   </main>
