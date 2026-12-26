@@ -225,8 +225,9 @@
     ann = document.createElement("div"); ann.className = "xr-ann";
     layer.append(clone, ann);
     // rest in the empty space right of the headline, shrinking if that space is narrow
+    // (measured on the lens copy, because the real lines are still springing in)
     const b = hero.getBoundingClientRect(), h = $(".display").getBoundingClientRect();
-    const textRight = Math.max(...$$(".display .line").map((l) => { const r = document.createRange(); r.selectNodeContents(l); return r.getBoundingClientRect().right; })) - b.left;
+    const textRight = Math.max(...$$(".display .line", clone).map((l) => { const r = document.createRange(); r.selectNodeContents(l); return r.getBoundingClientRect().right; })) - b.left;
     const free = b.width - textRight;
     R = Math.round(Math.min(230, Math.max(150, innerWidth * 0.16), Math.max(110, free / 2 - 16)));
     rest = { x: b.width - Math.max(R + 16, free / 2), y: h.top - b.top + h.height / 2 };
@@ -262,23 +263,27 @@
     if (!fine.matches || innerWidth <= 760) { layer.classList.remove("on"); ring.classList.remove("on"); return; }
     build(); layer.classList.add("on"); ring.classList.add("on");
   };
-  hero.addEventListener("pointermove", (e) => {
-    if (!built || e.pointerType !== "mouse") return;
-    const b = hero.getBoundingClientRect();
-    goal = { x: e.clientX - b.left, y: e.clientY - b.top };
-    const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest("[data-xr]");
+  let mouse = null; // last mouse position over the hero, so scrolling keeps the lens under it
+  const goHome = () => { mouse = null; goal = { ...rest }; annotate($(".display")); if (!raf) raf = requestAnimationFrame(loop); };
+  const follow = () => {
+    const el = document.elementFromPoint(mouse.x, mouse.y);
+    if (!el || !hero.contains(el)) return goHome();
+    const b = hero.getBoundingClientRect(), hit = el.closest("[data-xr]");
+    goal = { x: mouse.x - b.left, y: mouse.y - b.top };
     if (hit && heroIn.contains(hit)) annotate(hit);
     if (!raf) raf = requestAnimationFrame(loop);
+  };
+  hero.addEventListener("pointermove", (e) => {
+    if (!built || e.pointerType !== "mouse") return;
+    mouse = { x: e.clientX, y: e.clientY }; follow();
   });
+  addEventListener("scroll", () => { if (built && mouse) follow(); }, { passive: true });
   // leaving the hero sends the lens back, so it never parks on the headline
-  hero.addEventListener("pointerleave", () => {
-    if (!built) return;
-    goal = { ...rest }; annotate($(".display"));
-    if (!raf) raf = requestAnimationFrame(loop);
-  });
+  hero.addEventListener("pointerleave", () => { if (built) goHome(); });
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { target = null; enableLens(); }, 150); });
-  document.fonts?.ready.then(() => { target = null; enableLens(); });
-  enableLens();
+  // wait for the headline's font, so the lens appears once, in the right place
+  const fontIn = document.fonts?.load('800 100px "Geist"').catch(() => {});
+  Promise.race([fontIn, new Promise((ok) => setTimeout(ok, 2500))]).then(() => { target = null; enableLens(); });
   // keep the HUD numbers inside the lens copy in sync (they are written to every [data-hud] node)
 
   /* ---------- nav + reveal ---------- */
