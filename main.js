@@ -75,6 +75,10 @@
       </div>
     </article>`;
   }).join(""));
+  // the wall: a scrolling row, turned so the first project starts in the middle
+  const half = Math.floor(projects.length / 2), turned = projects.map((_, i) => projects[(i + projects.length - half) % projects.length]);
+  fill("wall", turned.filter((p) => p.image).map((p) => { const own = real(p.caseUrl), u = own ? p.caseUrl : p.live;
+    return `<li><${real(u) ? `a href="${esc(u)}"${own ? "" : ' target="_blank" rel="noopener"'}` : "div"} class="wall-card" draggable="false"><img src="${esc(p.image)}" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>${esc(p.title)}</b><small>${esc(p.type)}</small></${real(u) ? "a" : "div"}></li>`; }).join(""));
   $$(".card").forEach((card) => card.addEventListener("click", (e) => {
     const b = e.target.closest("[data-view]"); if (!b || b.disabled) return;
     const logic = b.dataset.view === "logic";
@@ -89,7 +93,8 @@
   }
 
   const about = P.about || [];
-  fill("about", about.map((t) => `<p>${esc(t)}</p>`).join(""));
+  const marks = (P.aboutHighlights || []).map(esc);
+  fill("about", about.map((t) => `<p>${marks.reduce((h, m) => h.replace(m, `<mark>${m}</mark>`), esc(t))}</p>`).join(""));
   fill("stats", (P.stats || []).map((s) => `<div class="reveal"><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join(""));
   fill("process", (P.process || []).map((s) => `<li class="reveal"><b>${esc(s.step)}</b><p>${esc(s.text)}</p></li>`).join(""));
   const exp = P.experience || [];
@@ -388,8 +393,65 @@
       btn.disabled = false;
     });
   }
-  const nav = $(".nav");
-  const onScroll = () => nav.classList.toggle("scrolled", scrollY > 20);
+
+  /* ---------- project wall: native scrolling, plus mouse drag, buttons and a curve ---------- */
+  const wall = $(".wall");
+  if (wall?.children.length) {
+    const items = $$("li", wall), middle = (el) => el.offsetLeft + el.offsetWidth / 2 - wall.clientWidth / 2;
+    const nearest = () => items.reduce((a, el, i) => Math.abs(middle(el) - wall.scrollLeft) < Math.abs(middle(items[a]) - wall.scrollLeft) ? i : a, 0);
+    const go = (i, smooth = true) => wall.scrollTo({ left: middle(items[Math.max(0, Math.min(items.length - 1, i))]), behavior: smooth && !reduced ? "smooth" : "instant" });
+    const btns = $$("[data-wall]"); let wr = 0;
+    const curve = () => {
+      wr = 0; const n = nearest();
+      btns.forEach((b) => { b.disabled = b.dataset.wall < 0 ? n === 0 : n === items.length - 1; });
+      if (!reduced) items.forEach((el) => {
+        const t = Math.max(-3, Math.min(3, (middle(el) - wall.scrollLeft) / el.offsetWidth));
+        el.style.transform = `perspective(1100px) rotateY(${(-t * 16).toFixed(2)}deg) translateZ(${(t * t * 26).toFixed(1)}px)`;
+      });
+    };
+    const queue = () => { if (!wr) wr = requestAnimationFrame(curve); };
+    wall.addEventListener("scroll", queue, { passive: true });
+    btns.forEach((b) => b.addEventListener("click", () => go(nearest() + Number(b.dataset.wall))));
+    let from = null, moved = false;
+    wall.addEventListener("pointerdown", (e) => { moved = false; if (e.pointerType === "mouse" && e.button === 0) from = { x: e.clientX, s: wall.scrollLeft }; });
+    addEventListener("pointermove", (e) => {
+      if (!from) return; const d = e.clientX - from.x;
+      if (Math.abs(d) > 6) { moved = true; wall.classList.add("drag"); }
+      if (moved) wall.scrollLeft = from.s - d;
+    });
+    const drop = () => { if (!from) return; from = null; if (moved) { const n = nearest(); wall.classList.remove("drag"); go(n); } };
+    addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
+    wall.addEventListener("click", (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+    let at = half, sized; const place = () => { go(at, false); curve(); };
+    wall.addEventListener("scrollend", () => { at = nearest(); });
+    addEventListener("resize", () => { clearTimeout(sized); sized = setTimeout(place, 150); });
+    place();
+  } else $(".wall-wrap")?.remove();
+
+  /* ---------- About: words darken as you scroll ---------- */
+  const aboutEl = $("[data-list=about]"); let words = [], total = 0, lit = 0;
+  if (aboutEl && !reduced) {
+    $$("p", aboutEl).forEach((p) => { p.innerHTML = p.innerHTML.replace(/<mark>.*?<\/mark>[^\s<]*|[^\s<]+/g, (w) => `<span class="w">${w}</span>`); });
+    words = $$(".w", aboutEl); total = words.length;
+  }
+  const fillWords = () => {
+    if (lit >= total) return;
+    const r = aboutEl.getBoundingClientRect(), k = (innerHeight * .85 - r.top) / (r.height + innerHeight * .3);
+    for (const n = Math.min(total, Math.ceil(k * total)); lit < n; lit++) words[lit].classList.add("on");
+  };
+
+  /* ---------- the time where I am ---------- */
+  const clock = $("[data-clock]");
+  if (clock) {
+    const f = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Lagos", hour: "2-digit", minute: "2-digit" });
+    const t = () => { clock.textContent = `${f.format(new Date())} (GMT+1)`; }; t(); setInterval(t, 10000);
+  }
+
+  const nav = $(".nav"), bar = $(".progress");
+  const onScroll = () => {
+    nav.classList.toggle("scrolled", scrollY > 20); fillWords();
+    bar.style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))})`;
+  };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
   const links = $$(".nav nav a");
   const spy = new IntersectionObserver((es) => es.forEach((e) => {

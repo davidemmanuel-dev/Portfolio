@@ -25,7 +25,7 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 (async () => {
   const server = await serve();
   const browser = await chromium.launch();
-  const page = await browser.newPage();
+  const page = await browser.newPage({ reducedMotion: "reduce" }) /* no animation state in the snapshot */;
   // Keep the snapshot free of live data: no GitHub, status or analytics calls.
   await page.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (r) => r.abort());
   await page.goto(`http://127.0.0.1:${server.address().port}/`);

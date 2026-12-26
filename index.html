@@ -33,6 +33,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
+  <div class="progress" aria-hidden="true"></div>
   <header class="nav" data-xr="header.nav">
     <a class="logo" href="#top" aria-label="Back to top"><span data-bind="domain">David Emmanuel</span><span class="dot">.</span></a>
     <nav aria-label="Sections">
@@ -82,6 +83,10 @@
       <div class="sec-head">
         <h2 id="work-title" class="sec-title" data-xr="h2.sec-title">Selected<br>work<span class="dot">.</span></h2>
         <p class="sec-lead">Pretty is half the job. Flip any project to <code>Logic</code> to see how it works, the trade-offs and the numbers behind it.</p>
+      </div>
+      <div class="wall-wrap">
+        <ul class="wall" data-list="wall"><!--pre--><li><a href="/work/hop" class="wall-card" draggable="false"><img src="img/hop.webp" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>Hop</b><small>Web app · Team project (3codedevs)</small></a></li><li><a href="/work/orbit" class="wall-card" draggable="false"><img src="img/orbit.webp" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>Orbit</b><small>3D web experience · Live</small></a></li><li><a href="/work/leadminder" class="wall-card" draggable="false"><img src="img/leadminder.webp" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>LeadMinder</b><small>Web app · Live</small></a></li><li><a href="/work/unicommand" class="wall-card" draggable="false"><img src="img/unicommand.webp" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>UniCommand</b><small>Web app · Live</small></a></li><li><a href="/work/vero" class="wall-card" draggable="false"><img src="img/vero.webp" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>Vero</b><small>AI assistant · Self-hosted</small></a></li><!--/pre--></ul>
+        <div class="wall-ctl"><button class="btn ghost" type="button" data-wall="-1" aria-label="Previous project">←</button><span>Drag the wall</span><button class="btn ghost" type="button" data-wall="1" aria-label="Next project">→</button></div>
       </div>
       <div class="projects" data-list="projects"><!--pre--><article class="card reveal" data-xr="article.card" aria-labelledby="p0">
       <div class="card-top">
@@ -194,7 +199,7 @@
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="sec-head">
         <h2 id="about-title" class="sec-title" data-xr="h2.sec-title">How I<br>work<span class="dot">.</span></h2>
-        <div class="about-text" data-list="about"><!--pre--><p>I'm David Emmanuel, a full-stack developer in Ibadan, Nigeria, and a Computer Science student at Miva Open University.</p><p>I build web products and AI automations for problems I see around me: a lead tracker for small businesses, a study website that Nigerian university students use for their GPA and exam prep, a private AI assistant that runs on my own server, and a trip planner for Lagos commuters.</p><p>I care about fast pages, real security and tests on every change.</p><p>I'm looking for remote roles, internships and freelance work where I can ship real products with a team.</p><!--/pre--></div>
+        <div class="about-text" data-list="about"><!--pre--><p>I'm David Emmanuel, a full-stack developer in Ibadan, Nigeria, and a Computer Science student at Miva Open University.</p><p>I build <mark>web products</mark> and <mark>AI automations</mark> for problems I see around me: a lead tracker for small businesses, a study website that Nigerian university students use for their GPA and exam prep, a private AI assistant that runs on my own server, and a trip planner for Lagos commuters.</p><p>I care about fast pages, <mark>real security</mark> and tests on every change.</p><p>I'm looking for remote roles, internships and freelance work where I can ship real products with a team.</p><!--/pre--></div>
       </div>
       <dl class="stats" data-list="stats" data-xr="dl.stats"><!--pre--><div class="reveal"><dt>Automated tests on UniCommand</dt><dd>1,000+</dd></div><div class="reveal"><dt>Featured builds</dt><dd>5</dd></div><div class="reveal"><dt>Target load time</dt><dd>&lt;1s</dd></div><!--/pre--></dl>
       <p class="gh-latest" data-gh><i aria-hidden="true"></i><span>Latest work is on GitHub</span> <a href="https://github.com/davidemmanuel-dev" target="_blank" rel="noopener">See GitHub ↗</a></p>
@@ -240,8 +245,10 @@
   </main>
 
   <footer class="footer">
+    <p class="big-name reveal" aria-hidden="true">David Emmanuel<span class="dot">.</span></p>
     <span>© <span data-bind="year"><!--pre-->2026<!--/pre--></span> <span data-bind="name"><!--pre-->David Emmanuel<!--/pre--></span></span>
     <span class="foot-links"><a href="mailto:jordandavid1812@gmail.com">Email</a><a href="https://github.com/davidemmanuel-dev" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/david-emmanuel-dev" target="_blank" rel="noopener">LinkedIn</a></span>
+    <span>Ibadan, Nigeria · <span data-clock>GMT+1</span></span>
     <span>Hand-built. No framework. Press <kbd>X</kbd> for X-ray.</span>
     <a href="#top">Back to top ↑</a>
   </footer>

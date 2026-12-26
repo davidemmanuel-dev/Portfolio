@@ -36,6 +36,9 @@ window.PORTFOLIO = {
     "I'm looking for remote roles, internships and freelance work where I can ship real products with a team."
   ],
 
+  // phrases from the text above that get an orange box
+  aboutHighlights: ["web products", "AI automations", "real security"],
+
   stats: [
     { value: "1,000+", label: "Automated tests on UniCommand" },
     { value: "5",      label: "Featured builds" },
