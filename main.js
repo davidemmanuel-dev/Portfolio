@@ -124,7 +124,7 @@
   };
   xrBtn.addEventListener("click", () => setXray(!document.body.classList.contains("bp")));
 
-  /* ---------- commands (launcher + ⌘K palette) ---------- */
+  /* ---------- commands (⌘K palette) ---------- */
   const cmds = [];
   cmds.push({ g: "Go to", ic: "✎", label: "Read my notes", k: "→", nav: true, run: () => { location.href = "/notes"; } });
   if (P.askEnabled) cmds.push({ g: "Go to", ic: "?", label: "Ask an AI about me", k: "↵", nav: true, run: () => window.__openAsk?.() });
@@ -149,9 +149,8 @@
   const runCmd = (c) => { if (c.href) { c.ext ? window.open(c.href, "_blank", "noopener") : (location.href = c.href); } else c.run?.(); };
   const grouped = (list, fn) => { let g = ""; return list.map((c) => (c.g !== g ? `<li class="cmd-group" role="presentation">${esc((g = c.g))}</li>` : "") + fn(c)).join(""); };
 
-  const launch = cmds.filter((c) => !c.nav);
-  fill("launcher", grouped(launch, (c) => `<li>${cmdHTML(c, cmds.indexOf(c))}</li>`));
-  $(".launcher-list")?.addEventListener("click", (e) => { const b = e.target.closest("button.cmd"); if (b) runCmd(cmds[b.dataset.i]); });
+  fill("reach", [...(P.socials || []), { label: "Download CV", url: P.resumeUrl }].filter((s) => real(s.url))
+    .map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join(""));
 
   const pal = $(".palette"), input = $("input", pal), list = $(".pal-list"), empty = $(".pal-empty");
   let shown = [], active = 0;
@@ -465,7 +464,7 @@
     if (e.isIntersecting) links.forEach((a) => a.setAttribute("aria-current", String(a.getAttribute("href") === `#${e.target.id}`)));
   }), { rootMargin: "-45% 0px -50% 0px" });
   $$("main > section[id]").forEach((s) => spy.observe(s));
-  $$(".sec-head, .launcher, .hud").forEach((el) => el.classList.add("reveal"));
+  $$(".sec-head, .hud").forEach((el) => el.classList.add("reveal"));
   if (reduced || !("IntersectionObserver" in window)) $$(".reveal").forEach((el) => el.classList.add("in"));
   else {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
