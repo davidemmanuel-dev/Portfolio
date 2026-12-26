@@ -373,6 +373,8 @@
     window.__openAsk = openAsk;
   }
 
+  $("[data-copy-email]")?.addEventListener("click", () => copy(P.email));
+
   /* ---------- contact form: Web3Forms if a key is set, otherwise the visitor's email app ---------- */
   const form = $("[data-form]");
   if (form) {

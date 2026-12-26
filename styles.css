@@ -461,8 +461,8 @@ body.bp .ask-fab { background: #fff; color: var(--bp); }
 .note-list a:hover b { color: var(--sig-ink); }
 .nl-sum { color: var(--soft); max-width: 680px; }
 .nl-empty { padding: 26px 0; color: var(--mute); }
-.contact .sec-lead .mail { color: #fff; text-decoration: underline; text-decoration-color: var(--accent, currentColor); text-underline-offset: 3px; overflow-wrap: anywhere; }
-.contact .sec-lead .mail:hover { text-decoration-thickness: 2px; }
+.contact .mail { color: #fff; text-decoration: underline; text-decoration-color: var(--accent, currentColor); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.contact .mail:hover { text-decoration-thickness: 2px; }
 
 /* additions: CV button, wrapping on phones */
 .cv-pill { text-decoration: none; }
@@ -562,3 +562,10 @@ body.bp .ask-fab { background: #fff; color: var(--bp); }
 @keyframes dot-drop { 0% { translate: 0 -46px; } 45% { translate: 0 0; } 62% { translate: 0 -11px; } 78% { translate: 0 0; } 89% { translate: 0 -3px; } 100% { translate: 0 0; } }
 @media (prefers-reduced-motion: no-preference) { .logo .dot { animation: dot-drop .95s .25s ease-in-out backwards; } }
 @media (hover: hover) { .logo:hover .dot { animation: hop .45s var(--ease); } }
+
+/* contact: email on its own line with a copy button */
+.mail-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 18px; }
+.mail-row .mail { font: 600 clamp(18px, 1.7vw, 22px)/1.3 var(--sans); letter-spacing: -.02em; }
+.mail-copy { min-height: 44px; padding: 0 16px; border: 1px solid #4a4843; border-radius: 999px; background: transparent; color: var(--day); font: 600 13px var(--mono); cursor: pointer; transition: background .2s, color .2s; }
+.mail-copy:hover { background: var(--day); color: #121212; }
+.mail-copy:active { transform: translateY(1px); }
