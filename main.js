@@ -372,7 +372,22 @@
     window.__openAsk = openAsk;
   }
 
-  $("[data-copy-email]")?.addEventListener("click", () => copy(P.email));
+  /* ---------- the email decodes itself when it comes into view, and again on hover ---------- */
+  const mail = $(".contact .mail"), mailT = $(".mail-t");
+  if (mail && mailT && !reduced) {
+    const text = mailT.textContent, noise = "01<>/[]{}#%*+=_"; let timer = 0;
+    const decode = () => {
+      if (timer) return; let f = 0;
+      timer = setInterval(() => {
+        const done = ++f * .9;
+        mailT.textContent = [...text].map((c, i) => (i < done ? c : noise[Math.random() * noise.length | 0])).join("");
+        if (done >= text.length) { clearInterval(timer); timer = 0; mailT.textContent = text; }
+      }, 28);
+    };
+    mail.addEventListener("pointerenter", decode); mail.addEventListener("focus", decode);
+    const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen.disconnect(); decode(); } }, { threshold: 1 });
+    seen.observe(mail);
+  }
 
   /* ---------- contact form: Web3Forms if a key is set, otherwise the visitor's email app ---------- */
   const form = $("[data-form]");
