@@ -577,3 +577,14 @@ body.bp .contact .mail { color: #fff; }
 @media (min-width: 901px) { .contact .sec-title { max-width: none; white-space: nowrap; font-size: min(8vw, 150px); } }
 body.bp .reach-links a { color: #fff; border-color: rgba(255, 255, 255, .6); }
 @media (max-width: 760px) { .contact .mail { margin-left: 0; } }
+
+/* browsers paint autofilled fields pale blue; cover that with the form's own colours */
+.cform { color-scheme: dark; }
+.cform input:-webkit-autofill { -webkit-text-fill-color: #f3f0e8; caret-color: #f3f0e8; -webkit-box-shadow: inset 0 0 0 100px #1c1c1c; box-shadow: inset 0 0 0 100px #1c1c1c; }
+/* contact text grows with the screen, so the left side holds its own beside the form */
+@media (min-width: 901px) {
+  .contact .sec-lead { max-width: 27em; font-size: clamp(17px, 1.45vw, 26px); }
+  .contact .mail { margin: 0 .12em; }
+  .reach-links { gap: 0 1.6em; margin-top: 28px; font-size: clamp(16px, 1.15vw, 20px); }
+  .reach-links a { font-size: inherit; }
+}
