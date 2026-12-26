@@ -165,7 +165,7 @@
   "live": "",
   "code": "https://github.com/davidemmanuel-dev/VERO",
   "hero": "/img/vero.webp",
-  "hero_alt": "Vero on a laptop and on a phone",
+  "hero_alt": "Vero in the browser and on a phone",
   "problem": [
    "Hosted AI assistants keep your conversations, files and memory on someone else's servers, and tools that act for you can change things without asking.",
    "I wanted an assistant I own end to end: my data in one file on my machine, any model I choose, and nothing that changes my data without my say-so."

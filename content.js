@@ -104,7 +104,7 @@ window.PORTFOLIO = {
       live: "",
       code: "https://github.com/davidemmanuel-dev/VERO",
       image: "img/vero.webp",
-      imageAlt: "Vero on a laptop and on a phone",
+      imageAlt: "Vero in the browser and on a phone",
       caseUrl: "/work/vero",
       logic: {
         flow: [["Web app", "Next.js · streaming"], ["API", "FastAPI"], ["Models", "Claude or local models"]],

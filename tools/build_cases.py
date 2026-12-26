@@ -41,7 +41,7 @@ CASES = [
   lead="My own personal AI assistant. It runs on my server and works on my PC and my phone. It chats, keeps notes, to-dos and reminders, searches my documents with citations, and remembers only what I approve. It asks before any tool changes my data.",
   facts=[("Role", "Designer & developer, solo"), ("Stack", "Next.js · FastAPI · Claude Agent SDK · SQLite"), ("Models", "Claude, or local models via any OpenAI-compatible server")],
   live="", code="https://github.com/davidemmanuel-dev/VERO",
-  hero="/img/vero.webp", hero_alt="Vero on a laptop and on a phone",
+  hero="/img/vero.webp", hero_alt="Vero in the browser and on a phone",
   problem=["Hosted AI assistants keep your conversations, files and memory on someone else's servers, and tools that act for you can change things without asking.",
            "I wanted an assistant I own end to end: my data in one file on my machine, any model I choose, and nothing that changes my data without my say-so."],
   built=["Streaming chat with stop and resume, branches and versions", "A phone version that installs to the home screen, with push notifications", "Notes, to-dos with reminders, web fetch and search as tools", "Document search with citations, and memory saved only with approval", "Accounts with invites, 2FA, data export and delete", "MCP connections, skills, presets and remappable shortcuts"],
