@@ -348,6 +348,15 @@
     const fab = $("[data-ask-open]"), heroEl = $(".hero");
     const placeFab = () => fab?.classList.toggle("away", !!heroEl && scrollY < heroEl.offsetHeight * .6);
     addEventListener("scroll", placeFab, { passive: true }); placeFab();
+    // the button's eyes follow the pointer
+    const eyes = $(".eyes");
+    if (eyes && !reduced) {
+      const look = (e) => {
+        const r = eyes.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, k = 3.5 / Math.max(24, Math.hypot(dx, dy));
+        eyes.style.setProperty("--ex", `${(dx * k).toFixed(1)}px`); eyes.style.setProperty("--ey", `${(dy * k).toFixed(1)}px`);
+      };
+      addEventListener("pointermove", look, { passive: true }); addEventListener("pointerdown", look, { passive: true });
+    }
     $("[data-ask-close]").addEventListener("click", closeAsk);
     ask.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); closeAsk(); } });
     chips?.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) sendQ(b.textContent); });
@@ -361,7 +370,7 @@
     const st = $(".cform-status", form);
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (!form.checkValidity()) { form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake"); form.reportValidity(); return; }
       const d = Object.fromEntries(new FormData(form));
       if (d.botcheck) return;
       const btn = $("button[type=submit]", form);
