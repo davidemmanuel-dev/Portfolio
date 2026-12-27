@@ -9,7 +9,9 @@ L.push(`Email: ${P.email}. Portfolio: https://davidemmanuel-dev.vercel.app. CV (
 L.push(`Links: ${P.socials.map((s) => `${s.label} ${s.url}`).join("; ")}.`);
 L.push(`Education: Miva Open University, B.Sc. Computer Science, 2026 to 2029 (expected).`);
 L.push(`About: ${P.about.join(" ")}`);
-L.push(`Skills: ${P.skills.map((s) => `${s.group}: ${s.items.map((x) => String(x).split("|")[0]).join(", ")}`).join(". ")}.`);
+const built = P.skills.filter((s) => s.group !== "Learning now"), learning = P.skills.find((s) => s.group === "Learning now");
+L.push(`Built with (what his projects use): ${built.map((s) => `${s.group}: ${s.items.map((x) => String(x).split("|")[0]).join(", ")}`).join(". ")}.`);
+if (learning) L.push(`Learning now: ${learning.items.map((x) => String(x).split("|")[0]).join(", ")}, writing code by hand.`);
 L.push(`How he works: ${P.process.map((s) => `${s.step}: ${s.text}`).join(" ")}`);
 L.push(`Experience: ${P.experience.map((e) => `${e.role} (${e.org}, ${e.period}): ${e.text}`).join(" ")}`);
 for (const c of cases) {
