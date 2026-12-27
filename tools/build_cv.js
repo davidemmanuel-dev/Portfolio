@@ -25,7 +25,8 @@ const projects = [
     "If live traffic fails or takes over 2.5 seconds, Hop falls back to its own Lagos traffic model, so a plan always comes back; traffic is cached 5 minutes per trip."]]
 ];
 const skills = [["Front end", "HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS, Vite"],
-  ["Back end", "Python, Node.js, Express.js, Django, FastAPI, PostgreSQL, SQLite, Supabase"], ["Test & ship", "Playwright, Git & GitHub, Vercel, Claude Code"]];
+  ["Back end", "Python, Node.js, Express.js, Django, FastAPI, PostgreSQL, SQLite, Supabase"], ["Test & ship", "Playwright, Git & GitHub, Vercel, Claude Code"],
+  ["Learning now", "HTML, CSS and Python, writing code by hand"]];
 
 const e = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const icon = fs.readFileSync(path.join(root, "icon-192.png")).toString("base64");
@@ -53,7 +54,7 @@ dl { display: grid; grid-template-columns: 79pt 1fr; row-gap: 2pt; } dt { font-w
 <p class="contact">${contact.map(([t, u]) => `<a href="${u}">${t}</a>`).join(" <i>/</i> ")}</p></header>
 <p>${e(summary)}</p><h2>Projects</h2>
 ${projects.map(([n, r, d, s, b]) => `<article><div class="top"><div><b>${n}</b><span>${e(r)}</span></div><time>${d}</time></div><p class="stack">${s}</p><ul>${b.map((x) => `<li>${e(x)}</li>`).join("")}</ul></article>`).join("")}
-<h2>Skills</h2><dl>${skills.map(([k, v]) => `<dt>${e(k)}</dt><dd>${e(v)}</dd>`).join("")}</dl>
+<h2>Built with</h2><dl>${skills.map(([k, v]) => `<dt>${e(k)}</dt><dd>${e(v)}</dd>`).join("")}</dl>
 <h2>Education</h2><div class="top"><b>Miva Open University</b><time>2026 — 2029 (expected)</time></div><p>B.Sc. Computer Science</p></html>`;
 
 (async () => {

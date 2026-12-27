@@ -165,7 +165,8 @@ window.PORTFOLIO = {
   skills: [
     { group: "Front end",   items: ["HTML|html5", "CSS|css", "JavaScript|javascript", "TypeScript|typescript", "React|react", "Next.js|nextdotjs", "Tailwind CSS|tailwindcss", "Vite|vite", "Three.js"] },
     { group: "Back end",    items: ["Python|python", "Node.js|nodedotjs", "Express.js|express", "Django|django", "FastAPI|fastapi", "PostgreSQL|postgresql", "SQLite|sqlite", "Supabase|supabase"] },
-    { group: "Test & ship", items: ["Playwright", "Git & GitHub|git", "Vercel|vercel", "Claude Code|claude"] }
+    { group: "Test & ship", items: ["Playwright", "Git & GitHub|git", "Vercel|vercel", "Claude Code|claude"] },
+    { group: "Learning now", items: ["HTML|html5", "CSS|css", "Python|python"] }
   ],
 
   experience: [
