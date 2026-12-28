@@ -214,7 +214,7 @@
   /* ---------- the X-ray lens ---------- */
   const hero = $(".hero"), heroIn = $("[data-hero]"), layer = $(".xr-layer"), ring = $(".xr-ring");
   const fine = matchMedia("(hover: hover) and (pointer: fine)");
-  let ann, cur = { x: 0, y: 0 }, goal = { x: 0, y: 0 }, rest = { x: 0, y: 0 }, R = 220, target = null, raf = 0, built = false;
+  let ann, cur = { x: 0, y: 0 }, goal = { x: 0, y: 0 }, rest = { x: 0, y: 0 }, R = 220, goalR = R, restR = R, dragR = R, small = false, target = null, raf = 0, built = false;
   const px = (v) => parseFloat(v) || 0;
   const build = () => {
     layer.innerHTML = "";
@@ -226,11 +226,18 @@
     // rest in the empty space right of the headline, shrinking if that space is narrow
     // (measured on the lens copy, because the real lines are still springing in)
     const b = hero.getBoundingClientRect(), h = $(".display").getBoundingClientRect();
-    const textRight = Math.max(...$$(".display .line", clone).map((l) => { const r = document.createRange(); r.selectNodeContents(l); return r.getBoundingClientRect().right; })) - b.left;
+    small = innerWidth <= 760;
+    const lines = $$(".display .line", clone).slice(small ? 1 : 0); // on a phone it sits beside the two shorter lines
+    const textRight = Math.max(...lines.map((l) => { const r = document.createRange(); r.selectNodeContents(l); return r.getBoundingClientRect().right; })) - b.left;
     const free = b.width - textRight;
-    R = Math.round(Math.min(230, Math.max(150, innerWidth * 0.16), Math.max(110, free / 2 - 16)));
-    rest = { x: b.width - Math.max(R + 16, free / 2), y: h.top - b.top + h.height / 2 };
-    layer.style.setProperty("--lr", `${R}px`); ring.style.setProperty("--lr", `${R}px`);
+    if (small) {
+      const top = lines[0].getBoundingClientRect().top - b.top, tall = lines[1].getBoundingClientRect().bottom - b.top - top;
+      R = Math.round(Math.min(free / 2 - 8, tall / 2)); rest = { x: b.width - free / 2, y: top + tall / 2 };
+    } else {
+      R = Math.round(Math.min(230, Math.max(150, innerWidth * 0.16), Math.max(110, free / 2 - 16)));
+      rest = { x: b.width - Math.max(R + 16, free / 2), y: h.top - b.top + h.height / 2 };
+    }
+    restR = goalR = R; dragR = small ? Math.max(R, 92) : R; // a small lens grows while it is in use
     cur = { ...rest }; goal = { ...rest };
     built = true; annotate($(".display")); move();
   };
@@ -250,20 +257,20 @@
   const placeSpec = () => { const s = $("[data-spec]", ann); if (s) { s.style.left = `${cur.x - R * 0.62}px`; s.style.top = `${cur.y + R * (R < 170 ? -0.3 : 0.12)}px`; } };
   const move = () => {
     layer.style.setProperty("--lx", `${cur.x}px`); layer.style.setProperty("--ly", `${cur.y}px`);
+    layer.style.setProperty("--lr", `${R}px`); ring.style.setProperty("--lr", `${R}px`);
     ring.style.setProperty("--lxp", `${cur.x}px`); ring.style.setProperty("--lyp", `${cur.y}px`);
     placeSpec();
   };
   const loop = () => {
     const k = reduced ? 1 : 0.2;
-    cur.x += (goal.x - cur.x) * k; cur.y += (goal.y - cur.y) * k; move();
-    raf = Math.abs(goal.x - cur.x) + Math.abs(goal.y - cur.y) > 0.5 ? requestAnimationFrame(loop) : 0;
+    cur.x += (goal.x - cur.x) * k; cur.y += (goal.y - cur.y) * k; R += (goalR - R) * k; move();
+    raf = Math.abs(goal.x - cur.x) + Math.abs(goal.y - cur.y) + Math.abs(goalR - R) > 0.5 ? requestAnimationFrame(loop) : 0;
   };
   const enableLens = () => {
-    if (innerWidth <= 760) { layer.classList.remove("on"); ring.classList.remove("on"); return; }
     build(); layer.classList.add("on"); ring.classList.add("on");
   };
   let mouse = null; // last mouse position over the hero, so scrolling keeps the lens under it
-  const goHome = () => { mouse = null; goal = { ...rest }; annotate($(".display")); if (!raf) raf = requestAnimationFrame(loop); };
+  const goHome = () => { mouse = null; goal = { ...rest }; goalR = restR; annotate($(".display")); if (!raf) raf = requestAnimationFrame(loop); };
   const follow = () => {
     const el = document.elementFromPoint(mouse.x, mouse.y);
     if (!el || !hero.contains(el)) return goHome();
@@ -280,11 +287,32 @@
   // no mouse: the lens glides to a tap on the hero, then goes back to its place
   let back; hero.addEventListener("click", (e) => {
     if (!built || e.pointerType === "mouse" || !e.clientX || e.target.closest("a, button")) return;
-    mouse = { x: e.clientX, y: e.clientY }; follow(); clearTimeout(back); back = setTimeout(goHome, 2500);
+    goalR = dragR; mouse = { x: e.clientX, y: e.clientY }; follow(); clearTimeout(back); back = setTimeout(goHome, 2500);
   });
+  // a finger drags the lens. Only a touch that starts on the lens does this, so the page still scrolls everywhere else
+  let grab = null;
+  if (navigator.maxTouchPoints > 0) $("span", ring).textContent = "⌖ Drag me";
+  hero.addEventListener("touchstart", (e) => {
+    const t = e.touches[0], b = hero.getBoundingClientRect(), x = t.clientX - b.left, y = t.clientY - b.top;
+    grab = built && ring.offsetWidth && e.touches.length === 1 && Math.hypot(x - cur.x, y - cur.y) < R + 10
+      ? { x: small ? 0 : cur.x - x, y: small ? -dragR * 0.8 : cur.y - y } : null; // on a phone the lens floats above the finger
+  }, { passive: true });
+  hero.addEventListener("touchmove", (e) => {
+    if (!grab) return;
+    if (e.cancelable) e.preventDefault(); // drag the lens, not the page
+    clearTimeout(back); mouse = null; goalR = dragR;
+    const t = e.touches[0], b = hero.getBoundingClientRect(), clamp = (v, max) => Math.min(max, Math.max(0, v));
+    goal = { x: clamp(t.clientX - b.left + grab.x, b.width), y: clamp(t.clientY - b.top + grab.y, b.height) };
+    const hit = document.elementFromPoint(goal.x + b.left, goal.y + b.top)?.closest("[data-xr]");
+    if (hit && heroIn.contains(hit)) annotate(hit);
+    if (!raf) raf = requestAnimationFrame(loop);
+  }, { passive: false });
+  const drop = () => { if (grab) { grab = null; clearTimeout(back); back = setTimeout(goHome, 2500); } };
+  hero.addEventListener("touchend", drop); hero.addEventListener("touchcancel", drop);
   // leaving the hero sends the lens back, so it never parks on the headline
   hero.addEventListener("pointerleave", (e) => { if (built && e.pointerType === "mouse") goHome(); });
-  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { target = null; enableLens(); }, 150); });
+  // (width only: a phone's address bar sliding away also counts as a resize)
+  let rt, rw = innerWidth; addEventListener("resize", () => { if (innerWidth === rw) return; rw = innerWidth; clearTimeout(rt); rt = setTimeout(() => { target = null; enableLens(); }, 150); });
   // wait for the headline's font, so the lens appears once, in the right place
   const fontIn = document.fonts?.load('800 100px "Geist"').catch(() => {});
   Promise.race([fontIn, new Promise((ok) => setTimeout(ok, 2500))]).then(() => { target = null; enableLens(); });
