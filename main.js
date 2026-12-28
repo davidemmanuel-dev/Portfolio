@@ -126,9 +126,13 @@
 
   /* ---------- commands (⌘K palette) ---------- */
   const cmds = [];
+  // Sections first, named like the nav links: on narrow screens this menu replaces them.
+  $$("main > section[id]").filter((s) => s.id !== "top" && !s.hidden).forEach((s) =>
+    cmds.push({ g: "Go to", ic: "#", label: $(`.nav nav a[href="#${s.id}"]`)?.textContent || s.id[0].toUpperCase() + s.id.slice(1), k: "→", nav: true, run: () => s.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }) }));
   cmds.push({ g: "Go to", ic: "✎", label: "Read my notes", k: "→", nav: true, run: () => { location.href = "/notes"; } });
   if (P.askEnabled) cmds.push({ g: "Go to", ic: "?", label: "Ask an AI about me", k: "↵", nav: true, run: () => window.__openAsk?.() });
   cmds.push({ g: "Go to", ic: "◐", label: "Switch light / dark mode", k: "D", nav: true, run: () => setTheme(curTheme() === "dark" ? "light" : "dark") });
+  cmds.push({ g: "Go to", ic: "⌖", label: "Toggle X-ray mode", k: "X", nav: true, run: () => setXray(!document.body.classList.contains("bp")) });
   if (P.email) {
     cmds.push({ g: "Contact", ic: "@", label: `Copy email · ${P.email}`, k: "↵", run: () => copy(P.email) });
     cmds.push({ g: "Contact", ic: "✉", label: "Write me an email", k: "↗", href: `mailto:${P.email}` });
@@ -136,9 +140,6 @@
   if (real(P.bookingUrl)) cmds.push({ g: "Contact", ic: "◷", label: "Book a 15-min call", k: "↗", href: P.bookingUrl, ext: true });
   if (real(P.resumeUrl)) cmds.push({ g: "Contact", ic: "⤓", label: "Download CV (PDF)", k: "↓", href: P.resumeUrl, ext: true });
   (P.socials || []).filter((s) => real(s.url)).forEach((s) => cmds.push({ g: "Elsewhere", ic: s.label.slice(0, 2), label: s.label, k: "↗", href: s.url, ext: true }));
-  $$("main > section[id]").filter((s) => s.id !== "top").forEach((s) =>
-    cmds.push({ g: "Go to", ic: "#", label: `Go to ${s.id[0].toUpperCase() + s.id.slice(1)}`, k: "→", nav: true, run: () => s.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }) }));
-  cmds.push({ g: "Go to", ic: "⌖", label: "Toggle X-ray mode", k: "X", nav: true, run: () => setXray(!document.body.classList.contains("bp")) });
 
   const cmdHTML = (c, i, tag = "button", extra = "") => {
     const inner = `<span class="lbl"><span class="ic" aria-hidden="true">${esc(c.ic)}</span>${esc(c.label)}</span><span class="k" aria-hidden="true">${esc(c.k)}</span>`;
