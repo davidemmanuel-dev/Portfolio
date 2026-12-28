@@ -494,5 +494,24 @@
   else {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
     $$(".reveal").forEach((el) => io.observe(el));
+
+    // Touch screens can't hover, so the hover animations play as things cross the middle
+    // of the screen, each time, and on a tap. (Some phones claim to have a mouse: count touches.)
+    if (!fine.matches || navigator.maxTouchPoints > 0) {
+      document.documentElement.classList.add("touch");
+      const movers = $$(".process li, .stack-row, .card"); let mr = 0;
+      // offsetTop ignores the lift itself, so a box on the edge can't flicker on and off
+      const pageTop = (el) => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
+      const mid = () => {
+        mr = 0; const tops = movers.map(pageTop), hs = movers.map((el) => el.offsetHeight), a = scrollY + innerHeight * .4, z = scrollY + innerHeight * .6;
+        movers.forEach((el, i) => el.classList.toggle("midscreen", tops[i] < z && tops[i] + hs[i] > a));
+      };
+      addEventListener("scroll", () => { if (!mr) mr = requestAnimationFrame(mid); }, { passive: true }); mid();
+      addEventListener("click", (e) => {
+        const li = e.target.closest?.(".stack-row li, .process li"); if (!li) return;
+        li.classList.remove("tap"); void li.offsetWidth; li.classList.add("tap");
+      });
+      addEventListener("animationend", (e) => { if (e.animationName === "boop") e.target.classList.remove("tap"); });
+    }
   }
 })();

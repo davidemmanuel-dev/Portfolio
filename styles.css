@@ -462,6 +462,7 @@ body.bp .ask-fab { background: #fff; color: var(--bp); }
 @keyframes wiggle { 0%, 100% { rotate: 0deg; } 20% { rotate: -5deg; } 45% { rotate: 4deg; } 70% { rotate: -2.5deg; } 88% { rotate: 1.5deg; } }
 @keyframes hop { 0%, 100% { translate: 0 0; } 40% { translate: 0 -10px; } 70% { translate: 0 2px; } }
 @keyframes shake { 0%, 100% { translate: 0 0; } 15%, 55% { translate: -8px 0; } 35%, 75% { translate: 7px 0; } 90% { translate: -3px 0; } }
+@keyframes boop { 0%, 100% { translate: 0 0; rotate: 0deg; } 25% { translate: 0 -8px; rotate: -5deg; } 50% { translate: 0 -10px; rotate: 4deg; } 75% { translate: 0 2px; rotate: -2.5deg; } }
 @keyframes line-in { from { transform: translateY(34px) rotate(2.5deg); } }
 @keyframes blink-eye { 0%, 94%, 100% { scale: 1 1; } 97% { scale: 1 .1; } }
 
@@ -497,6 +498,16 @@ body.bp .ask-fab { background: #fff; color: var(--bp); }
   .card:hover .shot.cover img { transform: scale(1.04); }
 }
 .btn:active, .link:active { transform: translate(1px, 1px); box-shadow: 0 0 0 var(--sig); }
+
+/* touch screens have no hover: main.js adds .midscreen while something is mid-screen, and .tap on a tap */
+.touch .process li.reveal.in { transition: transform .55s var(--spring) var(--d, 0s), box-shadow .35s var(--ease) var(--d, 0s); }
+.touch .process li.reveal.in.midscreen { transform: translateY(-8px); box-shadow: 5px 5px 0 var(--sig); }
+.touch .process li.midscreen::before { animation: hop .5s var(--ease) var(--d, 0s); }
+.touch .stack-row.midscreen li { animation: hop .5s var(--ease) calc(var(--d, 0s) * 1.6), wiggle .5s var(--ease) calc(var(--d, 0s) * 1.6); }
+.touch .stack-row li.tap, .touch .process li.tap { animation: boop .5s var(--ease); }
+.touch .stack-row.midscreen li.tap { animation: hop .5s var(--ease) calc(var(--d, 0s) * 1.6), wiggle .5s var(--ease) calc(var(--d, 0s) * 1.6), boop .5s var(--ease); } /* same list plus one, so the first two do not replay */
+.touch .shot.cover img { transition: transform .8s var(--ease); }
+.touch .card.midscreen .shot.cover img { transform: scale(1.04); }
 
 /* the chat button watches the cursor, blinks, and waves when it appears */
 .ask-fab:not(.away) { animation: wiggle .7s .35s var(--ease); }
