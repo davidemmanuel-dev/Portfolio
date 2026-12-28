@@ -259,7 +259,7 @@
     raf = Math.abs(goal.x - cur.x) + Math.abs(goal.y - cur.y) > 0.5 ? requestAnimationFrame(loop) : 0;
   };
   const enableLens = () => {
-    if (!fine.matches || innerWidth <= 760) { layer.classList.remove("on"); ring.classList.remove("on"); return; }
+    if (innerWidth <= 760) { layer.classList.remove("on"); ring.classList.remove("on"); return; }
     build(); layer.classList.add("on"); ring.classList.add("on");
   };
   let mouse = null; // last mouse position over the hero, so scrolling keeps the lens under it
@@ -277,8 +277,13 @@
     mouse = { x: e.clientX, y: e.clientY }; follow();
   });
   addEventListener("scroll", () => { if (built && mouse) follow(); }, { passive: true });
+  // no mouse: the lens glides to a tap on the hero, then goes back to its place
+  let back; hero.addEventListener("click", (e) => {
+    if (!built || e.pointerType === "mouse" || !e.clientX || e.target.closest("a, button")) return;
+    mouse = { x: e.clientX, y: e.clientY }; follow(); clearTimeout(back); back = setTimeout(goHome, 2500);
+  });
   // leaving the hero sends the lens back, so it never parks on the headline
-  hero.addEventListener("pointerleave", () => { if (built) goHome(); });
+  hero.addEventListener("pointerleave", (e) => { if (built && e.pointerType === "mouse") goHome(); });
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { target = null; enableLens(); }, 150); });
   // wait for the headline's font, so the lens appears once, in the right place
   const fontIn = document.fonts?.load('800 100px "Geist"').catch(() => {});

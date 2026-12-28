@@ -57,7 +57,7 @@ code { background: var(--paper-2); padding: 2px 6px; border-radius: 5px; }
 
 /* ---------- hero ---------- */
 .hero { position: relative; overflow: hidden; }
-.hero-in { position: relative; min-height: max(760px, 100svh); padding: 112px var(--pad) 40px; display: flex; flex-direction: column; }
+.hero-in { position: relative; min-height: max(760px, min(100svh, 75vw)); /* 75vw: no huge gap on tall screens, like a phone in desktop mode */ padding: 112px var(--pad) 40px; display: flex; flex-direction: column; }
 .eyebrow { display: flex; align-items: center; gap: 10px; font: 500 14px var(--mono); color: var(--mute); }
 .eyebrow .nw:first-child { font-size: clamp(18px, 1.6vw, 22px); font-weight: 600; color: var(--ink); }
 .live { width: 8px; height: 8px; border-radius: 50%; background: var(--sig); box-shadow: 0 0 0 4px rgba(255, 75, 31, .18); }
@@ -142,6 +142,7 @@ body.bp .contact { background: transparent; }
 /* ---------- sections ---------- */
 .section { padding: clamp(80px, 10vw, 140px) var(--pad) 0; }
 .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; flex-wrap: wrap; margin-bottom: 44px; }
+@media (max-width: 900px) { #work .sec-head { flex-direction: column; align-items: flex-start; } } /* or the lead drops a row when the font loads */
 .sec-title { font: 800 clamp(56px, 10vw, 150px)/.84 var(--sans); letter-spacing: -.06em; }
 .sec-lead { max-width: 400px; font-size: 17px; color: var(--soft); }
 .sub-title { font: 600 13px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin: 64px 0 18px; }
@@ -305,7 +306,6 @@ body.bp .contact { background: transparent; }
   .hud-grid dd { font-size: 24px; }
   .xr-ring, .xr-layer { display: none; }
 }
-@media (hover: none), (pointer: coarse) { .xr-ring, .xr-layer { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
