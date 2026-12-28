@@ -41,7 +41,7 @@ code { background: var(--paper-2); padding: 2px 6px; border-radius: 5px; }
 .nav.scrolled { background: var(--nav-bg); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--hair); }
 .logo { font: 800 22px/1 var(--sans); letter-spacing: -.03em; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .nav nav { display: flex; gap: 4px; font: 500 14px var(--mono); }
-.nav nav a { text-decoration: none; padding: 12px 12px; border-radius: 999px; }
+.nav nav a { text-decoration: none; white-space: nowrap; padding: 12px 12px; border-radius: 999px; }
 .nav nav a:hover, .nav nav a[aria-current="true"] { background: var(--hover); }
 .nav-tools { display: flex; gap: 8px; }
 .pill {
@@ -272,13 +272,14 @@ body.bp .contact { background: transparent; }
   .hero-foot { max-width: none; }
   .projects { grid-template-columns: 1fr; }
   .process { grid-template-columns: repeat(2, 1fr); }
+  .nav .cv-pill, .xr-toggle kbd { display: none; } /* no room beside the links; the hero has Download CV */
+}
+@media (max-width: 960px) { /* the links move into the command menu */
+  .nav nav, .nav .pill kbd { display: none; }
+  .nav .pill[data-open-palette]::after { content: "Menu"; }
 }
 @media (max-width: 760px) {
   body { font-size: 16px; }
-  .nav nav { display: none; }
-  .nav .pill kbd { display: none; }
-  .nav .pill[data-open-palette]::after { content: "Menu"; }
-  .xr-toggle kbd { display: none; }
   .nav-tools { gap: 6px; }
   .nav .pill { gap: 8px; padding: 0 12px; }
   .eyebrow { font-size: 13px; align-items: flex-start; }
@@ -313,6 +314,7 @@ body.bp .contact { background: transparent; }
 
 .logo { white-space: nowrap; }
 @media (max-width: 400px) { .logo { font-size: 17px; } }
+@media (max-width: 359px) { .logo { font-size: 15px; } .nav-tools { gap: 4px; } .nav .pill { gap: 6px; padding: 0 9px; } }
 
 /* ---------- dark mode toggle ---------- */
 .theme-toggle { width: 44px; padding: 0; justify-content: center; }
