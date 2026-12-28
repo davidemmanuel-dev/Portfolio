@@ -304,7 +304,7 @@ body.bp .contact { background: transparent; }
   .process li { min-height: 0; }
   .journey li, .stack-row { grid-template-columns: 1fr; gap: 8px; }
   .hud-grid dd { font-size: 24px; }
-  .xr-ring, .xr-layer { display: none; }
+  .xr-layer .xr-spec { display: none; } /* the phone lens is too small for the CSS card */
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
