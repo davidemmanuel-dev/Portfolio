@@ -39,7 +39,7 @@ window.PORTFOLIO = {
 
   stats: [
     { value: "1,000+", label: "Automated tests on UniCommand" },
-    { value: "5",      label: "Featured builds" },
+    { value: "6",      label: "Featured builds" },
     { value: "<1s",    label: "Target load time" }
   ],
 
@@ -153,6 +153,27 @@ window.PORTFOLIO = {
         extra: ["Sun position", "worked out from the current UTC time"],
         note: "Trade-off: if the ISS or NASA feeds fail, Orbit switches to a simulated orbit and saved events, so the globe never goes empty.",
         metric: "8K NASA Earth textures"
+      }
+    },
+    {
+      title: "Naija Sip",
+      type: "Animated website · Live",
+      year: "2026",
+      description: "An animated showcase of four Nigerian drinks: Zobo, Chapman, Kunu and Tigernut, each with its own colours, glass and floating ingredients.",
+      problem: "Local drinks we love are rarely presented with the care that big drink brands get online.",
+      built: "A one-page site where each drink takes over the screen with a colour sweep, a splash and its own ingredients. Works with taps, swipes, scrolling and arrow keys, and calms the motion for people who ask for less.",
+      stack: ["HTML", "CSS", "JavaScript", "GSAP"],
+      live: "https://naija-sip.vercel.app",
+      code: "https://github.com/davidemmanuel-dev/naija-sip",
+      image: "img/naija-sip.webp",
+      imageAlt: "Naija Sip showing a glass of Zobo with floating hibiscus",
+      statusCheck: true,
+      logic: {
+        flow: [["Browser", "Phone or computer"], ["JavaScript", "GSAP animations"], ["Vercel", "static hosting"]],
+        links: ["tap or swipe", "deployed from GitHub"],
+        extra: ["Reduced motion", "intro skipped, movement calmed"],
+        note: "Trade-off: no framework and no build step, so the code stays small and easy to read, with GSAP as the only library.",
+        metric: "4 drinks, each with its own scene"
       }
     }
   ],

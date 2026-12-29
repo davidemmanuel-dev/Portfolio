@@ -85,7 +85,7 @@
         <p class="sec-lead">Pretty is half the job. Flip any project to <code>Logic</code> to see how it works, the trade-offs and the numbers behind it.</p>
       </div>
       <div class="wall-wrap">
-        <ul class="wall" data-list="wall"><!--pre--><li><a href="/work/hop" class="wall-card" draggable="false"><img src="img/hop.webp" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>Hop</b><small>Web app · Team project (3codedevs)</small></a></li><li><a href="/work/orbit" class="wall-card" draggable="false"><img src="img/orbit.webp" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>Orbit</b><small>3D web experience · Live</small></a></li><li><a href="/work/leadminder" class="wall-card" draggable="false"><img src="img/leadminder.webp" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>LeadMinder</b><small>Web app · Live</small></a></li><li><a href="/work/unicommand" class="wall-card" draggable="false"><img src="img/unicommand.webp" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>UniCommand</b><small>Web app · Live</small></a></li><li><a href="/work/vero" class="wall-card" draggable="false"><img src="img/vero.webp" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>Vero</b><small>AI assistant · Self-hosted</small></a></li><!--/pre--></ul>
+        <ul class="wall" data-list="wall"><!--pre--><li><a href="/work/hop" class="wall-card" draggable="false"><img src="img/hop.webp" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>Hop</b><small>Web app · Team project (3codedevs)</small></a></li><li><a href="/work/orbit" class="wall-card" draggable="false"><img src="img/orbit.webp" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>Orbit</b><small>3D web experience · Live</small></a></li><li><a href="https://naija-sip.vercel.app" target="_blank" rel="noopener" class="wall-card" draggable="false"><img src="img/naija-sip.webp" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>Naija Sip</b><small>Animated website · Live</small></a></li><li><a href="/work/leadminder" class="wall-card" draggable="false"><img src="img/leadminder.webp" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>LeadMinder</b><small>Web app · Live</small></a></li><li><a href="/work/unicommand" class="wall-card" draggable="false"><img src="img/unicommand.webp" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>UniCommand</b><small>Web app · Live</small></a></li><li><a href="/work/vero" class="wall-card" draggable="false"><img src="img/vero.webp" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>Vero</b><small>AI assistant · Self-hosted</small></a></li><!--/pre--></ul>
         <div class="wall-ctl"><button class="btn ghost" type="button" data-wall="-1" aria-label="Previous project">←</button><span>Drag the wall</span><button class="btn ghost" type="button" data-wall="1" aria-label="Next project">→</button></div>
       </div>
       <div class="projects" data-list="projects"><!--pre--><article class="card reveal" data-xr="article.card" aria-labelledby="p0">
@@ -193,6 +193,27 @@
         <dl class="desc pb"><div><dt>Problem</dt><dd>Most space and Earth visuals online are static pictures or heavy apps. I wanted a real, live Earth you can explore in a browser tab, on an ordinary laptop.</dd></div><div><dt>What I built</dt><dd>A WebGL Earth with custom shaders for atmosphere, city lights and clouds, the sun placed by real UTC time, a live ISS tracker, NASA EONET events, an orbiting Moon, landmarks, and Zen and Capture modes.</dd></div></dl>
         <div class="meta-row"><div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Three.js</span><span class="chip">React Three Fiber</span></div><div class="links"><a class="link primary" href="/work/orbit">Case study →</a><a class="link" href="https://orbit-orcin-mu-79.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a><a class="link" href="https://github.com/davidemmanuel-dev/orbit" target="_blank" rel="noopener">GitHub ↗</a></div></div>
       </div>
+    </article><article class="card reveal" data-xr="article.card" aria-labelledby="p5">
+      <div class="card-top">
+        <div class="seg" role="group" aria-label="Naija Sip view">
+          <button type="button" aria-pressed="true" data-view="ui">UI</button>
+          <button type="button" aria-pressed="false" data-view="logic">Logic</button>
+        </div>
+
+      </div>
+      <div class="view ui-view"><div class="shot cover"><img src="img/naija-sip.webp" alt="Naija Sip showing a glass of Zobo with floating hibiscus" loading="lazy" decoding="async" width="1232" height="600"></div></div>
+      <div class="view logic-view">
+        <div class="flow"><div class="node"><b>Browser</b>Phone or computer</div><span class="wire"><span>tap or swipe</span></span><div class="node"><b>JavaScript</b>GSAP animations</div><span class="wire"><span>deployed from GitHub</span></span><div class="node"><b>Vercel</b>static hosting</div></div>
+        <div class="extra"><span class="stem"></span><div class="node"><b>Reduced motion</b>intro skipped, movement calmed</div></div>
+        <div class="logic-foot"><p>Trade-off: no framework and no build step, so the code stays small and easy to read, with GSAP as the only library.</p><div><b>4 drinks, each with its own scene</b>measured</div></div>
+      </div>
+      <div class="card-meta">
+        <p class="kind">Animated website · Live · 2026</p>
+        <p class="status" data-status="https://naija-sip.vercel.app"><i aria-hidden="true"></i><span>Live site</span></p>
+        <h3 id="p5">Naija Sip</h3>
+        <dl class="desc pb"><div><dt>Problem</dt><dd>Local drinks we love are rarely presented with the care that big drink brands get online.</dd></div><div><dt>What I built</dt><dd>A one-page site where each drink takes over the screen with a colour sweep, a splash and its own ingredients. Works with taps, swipes, scrolling and arrow keys, and calms the motion for people who ask for less.</dd></div></dl>
+        <div class="meta-row"><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">GSAP</span></div><div class="links"><a class="link primary" href="https://naija-sip.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a><a class="link" href="https://github.com/davidemmanuel-dev/naija-sip" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+      </div>
     </article><!--/pre--></div>
     </section>
 
@@ -201,7 +222,7 @@
         <h2 id="about-title" class="sec-title" data-xr="h2.sec-title">How I<br>work<span class="dot">.</span></h2>
         <div class="about-text" data-list="about"><!--pre--><p>I build web products and AI automations for problems I see around me.</p><p>I'm David Emmanuel, a full-stack developer in Ibadan, Nigeria, and a Computer Science student at Miva Open University.</p><p>So far: a lead tracker for small businesses, a study website for Nigerian university students, a private AI assistant on my own server, and a trip planner for Lagos commuters.</p><p>I care about fast pages, real security and tests on every change. I'm looking for remote roles, internships and freelance work with a team.</p><!--/pre--></div>
       </div>
-      <dl class="stats" data-list="stats" data-xr="dl.stats"><!--pre--><div class="reveal"><dt>Automated tests on UniCommand</dt><dd>1,000+</dd></div><div class="reveal"><dt>Featured builds</dt><dd>5</dd></div><div class="reveal"><dt>Target load time</dt><dd>&lt;1s</dd></div><!--/pre--></dl>
+      <dl class="stats" data-list="stats" data-xr="dl.stats"><!--pre--><div class="reveal"><dt>Automated tests on UniCommand</dt><dd>1,000+</dd></div><div class="reveal"><dt>Featured builds</dt><dd>6</dd></div><div class="reveal"><dt>Target load time</dt><dd>&lt;1s</dd></div><!--/pre--></dl>
       <p class="gh-latest" data-gh><i aria-hidden="true"></i><span>Latest work is on GitHub</span> <a href="https://github.com/davidemmanuel-dev" target="_blank" rel="noopener">See GitHub ↗</a></p>
       <ol class="process" data-list="process" data-xr="ol.process"><!--pre--><li class="reveal"><b>Understand</b><p>Who uses it, what they need, what success looks like.</p></li><li class="reveal"><b>Design</b><p>Sketch, prototype in the browser, test early.</p></li><li class="reveal"><b>Build</b><p>Clean components, accessible by default, fast on cheap phones.</p></li><li class="reveal"><b>Measure</b><p>Ship, watch the numbers, fix what real people hit.</p></li><!--/pre--></ol>
       <h3 class="sub-title" data-journey>Journey</h3>
